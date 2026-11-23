@@ -180,6 +180,31 @@ namespace Inventory.Model
 
             InformAboutChange();
         }
+
+        /// <summary>Quita una unidad de este objeto, esté en el slot que esté. Devuelve false si no lo había.</summary>
+        public bool RemoveItem(ItemSO item)
+        {
+            for (int i = 0; i < inventoryItems.Count; i++)
+            {
+                if (inventoryItems[i].IsEmpty || inventoryItems[i].item != item)
+                    continue;
+
+                if (inventoryItems[i].quantity > 1)
+                {
+                    var slot = inventoryItems[i];
+                    slot.quantity--;
+                    inventoryItems[i] = slot;
+                }
+                else
+                {
+                    inventoryItems[i] = InventoryItem.GetEmptyItem();
+                }
+
+                InformAboutChange();
+                return true;
+            }
+            return false;
+        }
     }
 
     [Serializable]

@@ -1,4 +1,5 @@
 using System;
+using Inventory;
 using Inventory.Model;
 using UnityEngine;
 using UnityEngine.AI;
@@ -168,6 +169,9 @@ public class PlayerController_Actions : MonoBehaviour
 
             if (interactable != null)
             {
+                // Con un objeto en la mano solo cuentan los que lo aceptan (IItemTarget).
+                if (HeldItemState.IsHolding && interactable is not IItemTarget)
+                    return;
                 currentTarget = interactable;
                 MoveTo(interactable.GetTransform().position);
                 return;
