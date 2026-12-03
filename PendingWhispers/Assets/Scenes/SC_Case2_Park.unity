@@ -531,16 +531,20 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1705191814287520856, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
       propertyPath: m_Intensity
-      value: 1
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1705191814287520856, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
+      propertyPath: m_PointLightOuterRadius
+      value: 1.38
       objectReference: {fileID: 0}
     - target: {fileID: 2069976987271566269, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 545c733df71b9814bbb7efe21e6343a8, type: 2}
+      objectReference: {fileID: 9100000, guid: 3fdaff1b643d16042a702d5d3ca28494, type: 2}
     - target: {fileID: 5817048830835439775, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -6678311247587374915, guid: 20253dc8f9d96f94787a6cd72fb9e176, type: 3}
+      objectReference: {fileID: -4827551685403429304, guid: 0c6d137d0ee275b4d839df4a99b459c8, type: 3}
     - target: {fileID: 5855691351949543618, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
       propertyPath: m_Name
       value: LoverNPC
@@ -585,39 +589,40 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8301946023791093968, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
+      propertyPath: npcId
+      value: case02_lost
+      objectReference: {fileID: 0}
+    - target: {fileID: 8301946023791093968, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
+      propertyPath: displayName
+      value: ???
+      objectReference: {fileID: 0}
+    - target: {fileID: 8301946023791093968, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
+      propertyPath: dialogues.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8301946023791093968, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
+      propertyPath: dialogues.Array.data[0].topicId
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8301946023791093968, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
+      propertyPath: dialogues.Array.data[0].dialogue
+      value: 
+      objectReference: {fileID: 11400000, guid: 11baf1d164b4f104bb805ec1291d3af8, type: 2}
+    - target: {fileID: 8301946023791093968, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
+      propertyPath: dialogues.Array.data[0].requiredFlags.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6088686172573683831, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 838977307}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
 --- !u!4 &838977305 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7735464086598214121, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
   m_PrefabInstance: {fileID: 838977304}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &838977306 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6088686172573683831, guid: 7fd3371b90f46644ea064842e80104ce, type: 3}
-  m_PrefabInstance: {fileID: 838977304}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &838977307
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 838977306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b03c361549ffb474b97386dca9585fa8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  minDrinkInterval: 5
-  maxDrinkInterval: 15
-  drinkDuration: 1
 --- !u!1001 &1229388430
 PrefabInstance:
   m_ObjectHideFlags: 0

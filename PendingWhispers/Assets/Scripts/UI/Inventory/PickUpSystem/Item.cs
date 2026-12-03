@@ -55,6 +55,12 @@ public class Item : MonoBehaviour, IInteractable, IHighlightable
     /// <summary>Pista o testimonio (evidencia) frente a objeto de inventario usable.</summary>
     private bool IsObject => InventoryItem is ObjectItemSO;
 
+    /// <summary>
+    /// Lyra hace la animacion de recoger antes de Interact: solo objetos de inventario
+    /// (no pistas, que se fotografian) que se puedan coger y aun no esten recogidos.
+    /// </summary>
+    public bool PlaysPickupAnimation => IsObject && CanInteract && !IsAlreadyRegistered;
+
     private void Awake()
     {
         if (requiredTrace == null)

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Inventory;
 using Inventory.Model;
 using UnityEngine;
@@ -25,6 +26,22 @@ public class PlayerController_Actions : MonoBehaviour
     private IInteractable hoveredInteractable;
 
     public bool canMove = true;
+
+    [Header("Pickup")]
+    [Tooltip("Punto de la animacion de recoger (0-1) en el que el objeto pasa al inventario y desaparece.")]
+    [SerializeField, Range(0f, 1f)] private float pickupMoment = 0.5f;
+    [Tooltip("Seguridad: si el Animator no entra en Collecting_BT, se recoge igualmente pasado este tiempo.")]
+    [SerializeField] private float pickupTimeout = 3f;
+
+    private const string CollectingStateName = "Collecting_BT";
+    private static readonly int MoveXHash = Animator.StringToHash("moveX");
+    private static readonly int MoveYHash = Animator.StringToHash("moveY");
+    private static readonly int IsMovingHash = Animator.StringToHash("isMoving");
+    private static readonly int IsHoldingHash = Animator.StringToHash("isHolding");
+    private static readonly int IsCollectingHash = Animator.StringToHash("isCollecting");
+
+    // True mientras se reproduce la animacion de recoger: Lyra no acepta clics.
+    private bool isPickingUp;
     
     public InventorySO Inventory => InventoryRuntime.Instance.GetInventory();
     [SerializeField] private BoolEventChannelSO journalStateChannel;
@@ -70,6 +87,14 @@ public class PlayerController_Actions : MonoBehaviour
 
     private void OnDisable()
     {
+        // Si se desactiva a mitad de recoger, la corrutina muere: no dejamos a Lyra bloqueada.
+        if (isPickingUp)
+        {
+            isPickingUp = false;
+            if (animator != null)
+                animator.SetBool(IsCollectingHash, false);
+        }
+
         UnsubscribeInput();
         journalStateChannel.OnRaised -= HandleJournalStateChanged;
         InteractionBlocker.OnBlockedChanged -= HandleBlockedChanged;
@@ -151,6 +176,10 @@ public class PlayerController_Actions : MonoBehaviour
         if (InteractionBlocker.IsBlocked)
             return;
 
+        // Esta recogiendo un objeto: espera a que termine la animacion.
+        if (isPickingUp)
+            return;
+
         // Ignora clicks sobre UI
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
@@ -223,7 +252,7 @@ public class PlayerController_Actions : MonoBehaviour
 
     private void CheckInteraction()
     {
-        if (!canMove || currentTarget == null || InteractionBlocker.IsBlocked)
+        if (!canMove || currentTarget == null || InteractionBlocker.IsBlocked || isPickingUp)
             return;
 
         if (agent.pathPending)
@@ -234,26 +263,102 @@ public class PlayerController_Actions : MonoBehaviour
         if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + interactDistance)
         {
             agent.isStopped = true;
-            currentTarget.Interact(this);
+
+            IInteractable target = currentTarget;
             currentTarget = null;
+
+            // Objetos de inventario: primero la animacion, y se recoge en pickupMoment.
+            if (target is Item item && item.PlaysPickupAnimation)
+                StartCoroutine(PickUpRoutine(item));
+            else
+                target.Interact(this);
         }
+    }
+
+    private IEnumerator PickUpRoutine(Item item)
+    {
+        isPickingUp = true;
+
+        // Parada en seco para que isMoving pase a false y el Animator pueda ir a Collecting_BT.
+        agent.velocity = Vector3.zero;
+        agent.ResetPath();
+
+        FaceTowards(item.transform.position);
+        animator.SetBool(IsMovingHash, false);
+        animator.SetBool(IsCollectingHash, true);
+
+        float elapsed = 0f;
+
+        // 1. Esperar a que el Animator entre en el estado de recoger.
+        while (!IsInCollectingState() && elapsed < pickupTimeout)
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // 2. Esperar al momento en que la mano coge el objeto.
+        while (IsInCollectingState() && CollectingNormalizedTime() < pickupMoment && elapsed < pickupTimeout)
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (item != null)
+            item.Interact(this);
+
+        // 3. Dejar que la animacion termine antes de volver a idle.
+        while (IsInCollectingState() && CollectingNormalizedTime() < 1f && elapsed < pickupTimeout)
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        animator.SetBool(IsCollectingHash, false);
+        isPickingUp = false;
+    }
+
+    // Mientras dura la transicion, el estado de destino es el "siguiente", no el actual.
+    private AnimatorStateInfo CollectingStateInfo()
+    {
+        return animator.IsInTransition(0)
+            ? animator.GetNextAnimatorStateInfo(0)
+            : animator.GetCurrentAnimatorStateInfo(0);
+    }
+
+    private bool IsInCollectingState() => CollectingStateInfo().IsName(CollectingStateName);
+
+    private float CollectingNormalizedTime() => CollectingStateInfo().normalizedTime;
+
+    // Orienta los blend trees (moveX/moveY) hacia el objeto que va a recoger.
+    private void FaceTowards(Vector3 worldPosition)
+    {
+        Vector2 direction = (Vector2)(worldPosition - transform.position);
+        if (direction.sqrMagnitude < 0.0001f)
+            return;
+
+        direction.Normalize();
+        animator.SetFloat(MoveXHash, direction.x);
+        animator.SetFloat(MoveYHash, direction.y);
     }
 
     // ---------------- ANIMACIÓN ----------------
 
     private void UpdateAnimator()
     {
+        // Sujetar: sigue al objeto que Lyra lleva en la mano (lo pone el diario con "Use").
+        animator.SetBool(IsHoldingHash, HeldItemState.IsHolding);
+
         if (agent.velocity.sqrMagnitude > 0.01f)
         {
             Vector2 direction = new Vector2(agent.velocity.x, agent.velocity.y).normalized;
 
-            animator.SetFloat("moveX", direction.x, 0.1f, Time.deltaTime);
-            animator.SetFloat("moveY", direction.y, 0.1f, Time.deltaTime);
-            animator.SetBool("isMoving", true);
+            animator.SetFloat(MoveXHash, direction.x, 0.1f, Time.deltaTime);
+            animator.SetFloat(MoveYHash, direction.y, 0.1f, Time.deltaTime);
+            animator.SetBool(IsMovingHash, true);
         }
         else
         {
-            animator.SetBool("isMoving", false);
+            animator.SetBool(IsMovingHash, false);
         }
     }
 
