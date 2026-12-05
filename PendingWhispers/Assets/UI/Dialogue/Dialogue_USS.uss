@@ -23,3 +23,49 @@ VisualElement {
 #LV_ButtonsContainer .unity-list-view__empty-label {
     display: none;
 }
+
+/* ---------- Tarjeta de prueba recibida ----------
+   La crea UIT_DialogueUI por codigo cuando un nodo tiene giveItem.
+   Ajustar aqui posicion, tamano y colores. */
+.received-item-card {
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    width: 70%;
+    height: 34%;
+    flex-direction: row;
+    align-items: center;
+    padding: 24px;
+    background-color: rgb(247, 243, 234);
+    border-width: 6px;
+    border-color: rgb(70, 52, 40);
+    border-radius: 10px;
+}
+
+.received-item-card__image {
+    width: 30%;
+    height: 100%;
+    margin-right: 32px;
+    background-color: rgb(210, 205, 195);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.received-item-card__info {
+    flex-grow: 1;
+    height: 100%;
+}
+
+.received-item-card__name {
+    font-size: 48px;
+    color: rgb(40, 30, 25);
+    background-color: rgb(226, 182, 84);
+    padding-left: 12px;
+    margin-bottom: 16px;
+}
+
+.received-item-card__description {
+    font-size: 32px;
+    color: rgb(40, 30, 25);
+    white-space: normal;
+    padding-left: 12px;
+}

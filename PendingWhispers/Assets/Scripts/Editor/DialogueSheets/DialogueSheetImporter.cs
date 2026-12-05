@@ -137,6 +137,7 @@ namespace PendingWhispers.EditorTools
                     allowsEvidencePresentation = ParseBool(row, "allowsEvidence", report),
                     wrongEvidenceNodeID = row.Get("wrongEvidenceNode"),
                     wrongEvidenceFeedback = string.IsNullOrWhiteSpace(feedback) ? DefaultWrongFeedback : feedback,
+                    giveItem = ResolveGiveItem(row, items, report),
                     choices = new List<DialogueChoice>(),
                     evidenceOptions = new List<DialogueEvidenceOption>()
                 });
@@ -510,6 +511,18 @@ namespace PendingWhispers.EditorTools
         // ==================================================================
         // Lectura de celdas
         // ==================================================================
+
+        /// <summary>Columna opcional giveItem: una pista u objeto que un personaje le da a Lyra (no testimonios).</summary>
+        private static ItemSO ResolveGiveItem(Row row, AssetIndex<ItemSO> items, Report report)
+        {
+            ItemSO item = items.Resolve(row.Get("giveItem"), row.Where, report);
+            if (item is TestimonyItemSO)
+            {
+                report.Error(row.Where, $"giveItem: '{item.name}' es un testimonio. Los testimonios van en la columna testimony.");
+                return null;
+            }
+            return item;
+        }
 
         private static DialogueExpression ParseExpression(Row row, Report report)
         {

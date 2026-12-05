@@ -25,6 +25,15 @@ namespace PendingWhispers.EditorTools
             "allowsEvidence", "wrongEvidenceNode", "wrongEvidenceFeedback"
         };
 
+        /// <summary>
+        /// Columnas de Nodos que pueden faltar (se anadieron despues): el importador no las exige,
+        /// asi que las hojas antiguas siguen importando. El exportador siempre las escribe.
+        /// </summary>
+        public static readonly string[] OptionalNodeHeaders =
+        {
+            "giveItem"
+        };
+
         public static readonly string[] ChoiceHeaders =
         {
             "dialogue", "nodeId", "text", "next", "requiredFlags", "addFlags",

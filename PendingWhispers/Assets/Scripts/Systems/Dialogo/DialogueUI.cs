@@ -232,6 +232,10 @@ public class DialogueUI : MonoBehaviour, IDialogueView
         evidencePicker?.Show();
     }
 
+    // Respaldo uGUI: la tarjeta de prueba recibida solo existe en la vista de UI Toolkit.
+    public void ShowReceivedItem(ItemSO item) { }
+    public void HideReceivedItem() { }
+
     // Enganchado en el Inspector al OnClick() del botón "Presentar"
     public void OnPresentEvidenceButtonClicked()
     {

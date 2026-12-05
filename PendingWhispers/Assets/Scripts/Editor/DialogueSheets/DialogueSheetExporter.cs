@@ -69,7 +69,7 @@ namespace PendingWhispers.EditorTools
             var choices = new StringBuilder();
             var evidence = new StringBuilder();
 
-            DialogueSheetCsv.AppendRow(nodes, DialogueSheetCsv.NodeHeaders);
+            DialogueSheetCsv.AppendRow(nodes, DialogueSheetCsv.NodeHeaders.Concat(DialogueSheetCsv.OptionalNodeHeaders));
             DialogueSheetCsv.AppendRow(choices, DialogueSheetCsv.ChoiceHeaders);
             DialogueSheetCsv.AppendRow(evidence, DialogueSheetCsv.EvidenceHeaders);
 
@@ -119,7 +119,8 @@ namespace PendingWhispers.EditorTools
                         Names(node.onEnterEvents, $"{where} (onEnterEvents)", warnings),
                         DialogueSheetCsv.Bool(node.allowsEvidencePresentation),
                         node.wrongEvidenceNodeID,
-                        node.wrongEvidenceFeedback
+                        node.wrongEvidenceFeedback,
+                        Name(node.giveItem)
                     });
                     nodeCount++;
 

@@ -10,6 +10,10 @@ public class DialogueNode
     public string speakerID;
     public TestimonyItemSO testimony;
 
+    [Tooltip("Prueba que un personaje le da a Lyra en esta linea: se anade al diario y se muestra en una tarjeta. " +
+             "Si text esta vacio, se muestra '<nombre> added to the journal.'")]
+    public ItemSO giveItem;
+
     [TextArea(3, 6)]
     public string text;
 

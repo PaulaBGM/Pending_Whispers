@@ -129,11 +129,27 @@ public class DialogueManager : BaseSingleton<DialogueManager>
 
         ApplyNodeEffects(node);
        
-        DialogueCharacter charData = currentDialogue.GetCharacter(node.speakerID);
-        string speakerName = charData != null ? charData.displayName : "???";
+        // speakerID vacio = narracion (p. ej. "X added to the journal."): sin nombre ni retrato.
+        bool hasSpeaker = !string.IsNullOrEmpty(node.speakerID);
+        DialogueCharacter charData = hasSpeaker ? currentDialogue.GetCharacter(node.speakerID) : null;
+        string speakerName = !hasSpeaker ? string.Empty : charData != null ? charData.displayName : "???";
         Sprite expressionSprite = charData?.GetExpression(node.expression);
 
-        dialogueUI.ShowLine(charData, speakerName, node.text, expressionSprite);
+        string text = node.text;
+        if (node.giveItem != null && string.IsNullOrWhiteSpace(text))
+            text = $"{node.giveItem.Name} added to the journal.";
+
+        dialogueUI.ShowLine(charData, speakerName, text, expressionSprite);
+
+        if (node.giveItem != null)
+        {
+            GiveItem(node.giveItem);
+            dialogueUI.ShowReceivedItem(node.giveItem);
+        }
+        else
+        {
+            dialogueUI.HideReceivedItem();
+        }
 
         if (ShouldRegisterImportantLine(node, charData))
         {
@@ -156,6 +172,42 @@ public class DialogueManager : BaseSingleton<DialogueManager>
         if (character.neutral != null)
             return character.neutral;
         return expressionSprite;
+    }
+
+    /// <summary>
+    /// Un personaje le da una prueba a Lyra: va al inventario (que se guarda con la partida)
+    /// y, si es una pista con flag de descubrimiento, la marca como descubierta.
+    /// Si ya la tenia (dialogo repetido), no se duplica.
+    /// </summary>
+    private void GiveItem(ItemSO item)
+    {
+        if (item is TestimonyItemSO)
+        {
+            Debug.LogWarning($"[DialogueManager] '{item.name}' es un testimonio: los testimonios se registran con el campo 'testimony' del nodo, no con giveItem.");
+            return;
+        }
+
+        InventorySO inventory = InventoryRuntime.Instance != null ? InventoryRuntime.Instance.GetInventory() : null;
+        if (inventory == null)
+        {
+            Debug.LogWarning($"[DialogueManager] No hay inventario: '{item.name}' no se ha entregado.");
+            return;
+        }
+
+        if (!inventory.Contains(item))
+        {
+            int notAdded = inventory.AddItem(item, 1);
+            if (notAdded > 0)
+            {
+                Debug.LogWarning($"[DialogueManager] Inventario lleno: '{item.name}' no se ha entregado. Sube Size en el InventorySO.");
+                return;
+            }
+
+            UIGameEvents.RaiseEvidenceRegistered(item);
+        }
+
+        if (item is ClueItemSO clue && clue.DiscoveryFlag != null && GameProgress.Instance != null)
+            GameProgress.Instance.AddFlag(clue.DiscoveryFlag);
     }
 
     private bool ShouldRegisterImportantLine(DialogueNode node, DialogueCharacter character)

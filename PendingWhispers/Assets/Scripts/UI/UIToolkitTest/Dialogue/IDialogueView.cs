@@ -23,5 +23,9 @@ public interface IDialogueView
     void Hide();
 
     void SetEvidenceButtonVisible(bool visible);
+
+    /// <summary>Tarjeta de "prueba recibida" (un personaje le da algo a Lyra). Se oculta al pasar de nodo.</summary>
+    void ShowReceivedItem(ItemSO item);
+    void HideReceivedItem();
     void OpenEvidencePicker();
 }

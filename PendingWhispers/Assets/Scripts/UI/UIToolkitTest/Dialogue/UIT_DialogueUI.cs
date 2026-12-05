@@ -30,6 +30,7 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
     private const string CharacterActiveClass = "dialogue-character--active";
     private const string CharacterInactiveClass = "dialogue-character--inactive";
     private const string CharacterHiddenClass = "dialogue-character--hidden";
+    private const string ReceivedCardClass = "received-item-card";
 
     private sealed class ChoiceEntry
     {
@@ -81,6 +82,8 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
 
     [Header("FMOD")]
     [SerializeField] private string dialogueEventPath = "event:/Dialogue";
+    [Tooltip("Opcional. Sonido al recibir una prueba en un dialogo (p. ej. event:/ClueReceived). Vacio = sin sonido.")]
+    [SerializeField] private string itemReceivedEventPath = "";
 
     public event Action<ItemSO> OnEvidenceItemSelected;
 
@@ -94,6 +97,12 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
     private ListView choicesList;
     private VisualElement leftCharacter;
     private VisualElement rightCharacter;
+
+    // Tarjeta de "prueba recibida": se crea por codigo; su aspecto esta en Dialogue_USS (.received-item-card).
+    private VisualElement receivedCard;
+    private VisualElement receivedImage;
+    private Label receivedName;
+    private Label receivedDescription;
     private VisualElement presentEvidenceButton;
     private VisualElement continueIndicator;
 
@@ -175,6 +184,7 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
             return false;
 
         SetupChoicesContainer();
+        BuildReceivedItemCard();
 
         // Clic en cualquier parte del panel = avanzar. Las opciones paran la propagación.
         dialogueRoot.RegisterCallback<ClickEvent>(OnDialogueClicked);
@@ -281,6 +291,7 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
         SetSpeaker(string.IsNullOrEmpty(title) ? topicSelectorSpeaker : title);
         dialogueLabel.text = string.Empty;
         ResetCharacters();
+        HideReceivedItem();
 
         choiceEntries.Clear();
         foreach (DialogueCondition topic in topics)
@@ -311,6 +322,7 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
         ClearChoices();
         SetEvidenceButtonVisible(false);
         evidencePicker?.Hide();
+        HideReceivedItem();
         ResetCharacters();
         SetVisible(false);
     }
@@ -683,6 +695,68 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
         // Nunca SetActive(false): destruiría el árbol visual.
         if (documentRoot != null)
             documentRoot.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+
+    // =========================
+    // RECEIVED ITEM (un personaje le da una prueba a Lyra)
+    // =========================
+    public void ShowReceivedItem(ItemSO item)
+    {
+        if (item == null || !EnsureBound() || receivedCard == null)
+            return;
+
+        receivedImage.style.backgroundImage = item.ItemImage != null
+            ? new StyleBackground(item.ItemImage)
+            : new StyleBackground(StyleKeyword.None);
+        receivedName.text = item.Name;
+        receivedDescription.text = item.Description;
+        receivedCard.style.display = DisplayStyle.Flex;
+
+        if (!string.IsNullOrEmpty(itemReceivedEventPath))
+            RuntimeManager.PlayOneShot(itemReceivedEventPath);
+    }
+
+    public void HideReceivedItem()
+    {
+        if (receivedCard != null)
+            receivedCard.style.display = DisplayStyle.None;
+    }
+
+    /// <summary>
+    /// Crea la tarjeta por código para no depender de cambios en el UXML.
+    /// El aspecto (posición, tamaño, colores) se ajusta en Dialogue_USS con las clases received-item-card*.
+    /// No recibe clics: el clic pasa al panel de diálogo y avanza como siempre.
+    /// </summary>
+    private void BuildReceivedItemCard()
+    {
+        receivedCard = new VisualElement { name = "VE_ReceivedItemCard", pickingMode = PickingMode.Ignore };
+        receivedCard.AddToClassList(ReceivedCardClass);
+
+        receivedImage = new VisualElement { name = "VE_ReceivedItemImage", pickingMode = PickingMode.Ignore };
+        receivedImage.AddToClassList(ReceivedCardClass + "__image");
+
+        var info = new VisualElement { name = "VE_ReceivedItemInfo", pickingMode = PickingMode.Ignore };
+        info.AddToClassList(ReceivedCardClass + "__info");
+
+        receivedName = new Label { name = "T_ReceivedItemName", pickingMode = PickingMode.Ignore };
+        receivedName.AddToClassList(ReceivedCardClass + "__name");
+
+        receivedDescription = new Label { name = "T_ReceivedItemDescription", pickingMode = PickingMode.Ignore };
+        receivedDescription.AddToClassList(ReceivedCardClass + "__description");
+
+        // Misma fuente que el diálogo (está puesta en línea en el UXML).
+        if (speakerLabel != null)
+            receivedName.style.unityFontDefinition = speakerLabel.style.unityFontDefinition;
+        if (dialogueLabel != null)
+            receivedDescription.style.unityFontDefinition = dialogueLabel.style.unityFontDefinition;
+
+        info.Add(receivedName);
+        info.Add(receivedDescription);
+        receivedCard.Add(receivedImage);
+        receivedCard.Add(info);
+        documentRoot.Add(receivedCard);
+
+        receivedCard.style.display = DisplayStyle.None;
     }
 
     // =========================
