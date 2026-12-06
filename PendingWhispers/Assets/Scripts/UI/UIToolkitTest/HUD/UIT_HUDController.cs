@@ -243,7 +243,36 @@ public class UIT_HUDController : MonoBehaviour
     }
 
     private void OnNotebookClicked() => onNotebookClicked?.Invoke();
-    private void OnMapClicked() => onMapClicked?.Invoke();
+    // El evento onMapClicked se conecta en cada escena al OpenMap de su Lyra; si en alguna escena
+    // no esta conectado (pasaba en el parque), el boton no hacia nada. En ese caso se busca a Lyra.
+    private void OnMapClicked()
+    {
+        if (HasValidPersistentTarget(onMapClicked))
+        {
+            onMapClicked.Invoke();
+            return;
+        }
+
+        var player = FindFirstObjectByType<PlayerController_Actions>();
+        if (player != null)
+            player.OpenMap();
+        else
+            Debug.LogWarning("[HUD] Boton del mapa: onMapClicked no esta conectado y no hay jugador en la escena.", this);
+    }
+
+    private static bool HasValidPersistentTarget(UnityEventBase evt)
+    {
+        if (evt == null)
+            return false;
+
+        for (int i = 0; i < evt.GetPersistentEventCount(); i++)
+        {
+            if (evt.GetPersistentTarget(i) != null)
+                return true;
+        }
+
+        return false;
+    }
     private void OnAbilityClicked() => onAbilityClicked?.Invoke();
 
     private void ApplyCurrentState()

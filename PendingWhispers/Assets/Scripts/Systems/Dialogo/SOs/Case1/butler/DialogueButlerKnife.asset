@@ -37,6 +37,7 @@ MonoBehaviour:
   - id: start
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: You seem serious. What did you discover?
     nextNodeID: 
     choices:
@@ -68,6 +69,7 @@ MonoBehaviour:
   - id: k1
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Oh, is that a knife?
     nextNodeID: k2
     choices:
@@ -90,6 +92,7 @@ MonoBehaviour:
   - id: k2
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: And?
     nextNodeID: k3
     choices: []
@@ -104,6 +107,7 @@ MonoBehaviour:
   - id: k3
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "It's not blood. Too sticky\u2026 and it smells sweet."
     nextNodeID: k4
     choices: []
@@ -118,6 +122,7 @@ MonoBehaviour:
   - id: k4
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Well, that's a relief.
     nextNodeID: k5
     choices:
@@ -140,6 +145,7 @@ MonoBehaviour:
   - id: k5
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Strawberry. I was making myself a peanut butter and jam sandwich.
     nextNodeID: k6
     choices: []
@@ -154,6 +160,7 @@ MonoBehaviour:
   - id: k6
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Vivienne was allergic to peanuts.
     nextNodeID: k7
     choices: []
@@ -168,6 +175,7 @@ MonoBehaviour:
   - id: k7
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: I know. It wasn't for her.
     nextNodeID: start
     choices: []
@@ -182,6 +190,7 @@ MonoBehaviour:
   - id: m1
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Strawberries?
     nextNodeID: m2
     choices: []
@@ -196,6 +205,7 @@ MonoBehaviour:
   - id: m2
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: 'Laurent told me he tried to save her. It was no use, but her breath smelled
       of strawberries.
 
@@ -214,6 +224,7 @@ MonoBehaviour:
   - id: m3
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "\u2026"
     nextNodeID: c1
     choices: []
@@ -228,6 +239,7 @@ MonoBehaviour:
   - id: c1
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: 'She was so anxious that night. Laurent''s drink usually calmed her nerves,
 
       but
@@ -245,6 +257,7 @@ MonoBehaviour:
   - id: c2
     speakerID: butler
     testimony: {fileID: 11400000, guid: e140c36a81ee8724985b2059cfd188fb, type: 2}
+    giveItem: {fileID: 0}
     text: "Instead of waiting for me to bring her usual snacks, she came to the kitchen\u2026\nand
       ate my sandwich before I could stop her."
     nextNodeID: c3
@@ -266,8 +279,9 @@ MonoBehaviour:
     wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
     expression: 4
   - id: c3
-    speakerID: lyra
+    speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: I tried to warn her, but she was faster than me.
     nextNodeID: 
     choices:
@@ -290,6 +304,7 @@ MonoBehaviour:
   - id: c4
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "\u2026Yes. It was."
     nextNodeID: c5
     choices: []
@@ -304,6 +319,7 @@ MonoBehaviour:
   - id: c5
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: You remember it clearly.
     nextNodeID: c6
     choices: []
@@ -318,6 +334,7 @@ MonoBehaviour:
   - id: c6
     speakerID: butler
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: I remember everything about Vivienne.
     nextNodeID: 
     choices: []

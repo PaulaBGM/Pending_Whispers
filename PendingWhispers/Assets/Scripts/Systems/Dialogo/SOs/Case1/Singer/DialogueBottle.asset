@@ -37,6 +37,7 @@ MonoBehaviour:
   - id: start
     speakerID: ghost1
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: You again. Have you come to steal something too, or have you finally brought
       me something useful?
     nextNodeID: hub
@@ -53,6 +54,7 @@ MonoBehaviour:
   - id: hub
     speakerID: ghost1
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Well? Don't keep a diva waiting.
     nextNodeID: 
     choices:
@@ -80,6 +82,7 @@ MonoBehaviour:
   - id: b1
     speakerID: ghost1
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "Is that\u2026 Waker's Wark? My favourite. Oh, how I've missed it."
     nextNodeID: b2
     choices: []
@@ -95,6 +98,7 @@ MonoBehaviour:
   - id: b2
     speakerID: ghost1
     testimony: {fileID: 11400000, guid: b53b2caef91578c41856a773a83ab023, type: 2}
+    giveItem: {fileID: 0}
     text: 'Laurent brought me a bottle before every performance. That night too.
 
       We
@@ -114,6 +118,7 @@ MonoBehaviour:
   - id: b3
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: What happened after the toast?
     nextNodeID: b4
     choices: []
@@ -125,10 +130,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Vivienne turns her back on you, offended.
-    expression: 1
+    expression: 5
   - id: b4
     speakerID: ghost1
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "My throat began to burn. I couldn't breathe. It was as if the air itself
       had turned against me\u2026"
     nextNodeID: b5
@@ -140,10 +146,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Vivienne turns her back on you, offended.
-    expression: 3
+    expression: 0
   - id: b5
     speakerID: ghost1
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: The rum. THE RUM! He poured my glass, and then he LEFT me there!
     nextNodeID: b6
     choices: []
@@ -155,10 +162,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Vivienne turns her back on you, offended.
-    expression: 1
+    expression: 3
   - id: b6
     speakerID: ghost1
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: LAURENT POISONED ME!
     nextNodeID: b7
     choices: []
@@ -169,10 +177,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Vivienne turns her back on you, offended.
-    expression: 1
+    expression: 3
   - id: b7
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Then I'll find him, and I'll get the truth out of him.
     nextNodeID: 
     choices: []
@@ -184,4 +193,4 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Vivienne turns her back on you, offended.
-    expression: 1
+    expression: 3

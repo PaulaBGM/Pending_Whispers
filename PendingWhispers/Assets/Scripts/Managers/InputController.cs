@@ -20,6 +20,9 @@ public class InputController : BaseSingleton<InputController>
     private InputAction inventoryAction;
     private InputAction detectionAction;
 
+    // Asset de acciones en uso (Project-wide Actions): se vigila entero, no solo las acciones de arriba.
+    private InputActionAsset actionsAsset;
+
     protected override void Awake()
     {
         base.Awake();
@@ -47,6 +50,8 @@ public class InputController : BaseSingleton<InputController>
             Debug.LogError("[InputController] No hay acciones de input (Project-wide Actions ni PlayerInput).", this);
             return;
         }
+
+        actionsAsset = actions;
 
         pauseAction = actions["PauseMenu"];
         submitAction = actions["Submit"];
@@ -82,6 +87,24 @@ public class InputController : BaseSingleton<InputController>
         mapAction.performed -= OnMap;
         inventoryAction.performed -= OnInventory;
         detectionAction.performed -= OnDetection;
+    }
+
+    // Cada escena trae un PlayerInput que usa este mismo asset de acciones (InputSystem_Actions).
+    // Al cambiar de escena, el PlayerInput de la escena que se va se destruye y DESACTIVA TODO el
+    // asset: el mapa Player (clic para andar) y tambien el mapa UI (Point/Click de los botones de
+    // UI Toolkit, como el del diario, y la accion que escucha UIT_JournalController).
+    // Si lo hace despues de nuestro OnEnable, se queda apagado (pasaba al volver del sotano a la casa).
+    // Por eso se comprueba cada frame que todas las acciones del asset sigan activas.
+    private void Update()
+    {
+        if (Instance != this || actionsAsset == null)
+            return;
+
+        foreach (InputAction action in actionsAsset)
+        {
+            if (!action.enabled)
+                action.Enable();
+        }
     }
 
     private void OnPause(InputAction.CallbackContext ctx) => OnPausePressed?.Invoke();

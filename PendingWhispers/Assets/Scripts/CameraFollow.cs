@@ -15,6 +15,12 @@ public class CameraFollow : MonoBehaviour
         Camera cam = Camera.main;
         halfHeight = cam.orthographicSize;
         halfWidth = halfHeight * cam.aspect;
+
+        // Red de seguridad: si Lyra lanzo OnPlayerSpawned (en su Awake) antes de que esta camara
+        // se suscribiera (en su OnEnable), el aviso se pierde y la camara no la sigue.
+        // Unity no garantiza ese orden entre objetos; en Start ya existen todos los de la escena.
+        if (player == null)
+            player = FindFirstObjectByType<PlayerController_Actions>();
     }
 
     void OnEnable()
