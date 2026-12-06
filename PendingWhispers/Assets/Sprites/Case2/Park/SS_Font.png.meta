@@ -1,25 +1,46 @@
 fileFormatVersion: 2
-guid: b2ad30efe5d846d4087c6244a747b934
+guid: a195660080dd03b40a8c622ecb38b262
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3520889655655071560
-    second: SS_Stairs_0
+      213: 4457526810774436124
+    second: SS_Font_0
   - first:
-      213: -537962846214435874
-    second: SS_Stairs_1
+      213: 1705677984153725678
+    second: SS_Font_1
   - first:
-      213: -5366776932969142023
-    second: SS_Stairs_2
+      213: -2114992057096808743
+    second: SS_Font_2
   - first:
-      213: 3122823321131536815
-    second: SS_Stairs_3
+      213: 4363927363813598829
+    second: SS_Font_3
   - first:
-      213: 4946703991276736622
-    second: SS_Stairs_4
+      213: -5188629068098435199
+    second: SS_Font_4
   - first:
-      213: -7901248114002123357
-    second: SS_Stairs_5
+      213: -7856490156358374903
+    second: SS_Font_5
+  - first:
+      213: -6994189994359180270
+    second: SS_Font_6
+  - first:
+      213: -2242905434206759796
+    second: SS_Font_7
+  - first:
+      213: -106792265231807816
+    second: SS_Font_8
+  - first:
+      213: 4063637699005406451
+    second: SS_Font_9
+  - first:
+      213: 1981411580013659285
+    second: SS_Font_10
+  - first:
+      213: 800138763550520169
+    second: SS_Font_11
+  - first:
+      213: -5211854587038002035
+    second: SS_Font_12
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -63,10 +84,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 300
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -90,7 +111,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -137,17 +158,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SS_Stairs_0
+      name: SS_Font_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 138
-        width: 215
-        height: 757
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,20 +190,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8b0055d3389432fc0800000000000000
-      internalID: -3520889655655071560
+      spriteID: c197df474015cdd30800000000000000
+      internalID: 4457526810774436124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SS_Stairs_1
+      name: SS_Font_1
       rect:
         serializedVersion: 2
-        x: 799
-        y: 138
-        width: 215
-        height: 757
+        x: 1024
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -178,20 +212,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: edbc70144a5c888f0800000000000000
-      internalID: -537962846214435874
+      spriteID: eeaefaae619cba710800000000000000
+      internalID: 1705677984153725678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SS_Stairs_2
+      name: SS_Font_2
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 671
-        width: 600
-        height: 157
+        x: 2048
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,20 +234,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9f82d9950d06585b0800000000000000
-      internalID: -5366776932969142023
+      spriteID: 9d6d8f50ee906a2e0800000000000000
+      internalID: -2114992057096808743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SS_Stairs_3
+      name: SS_Font_3
       rect:
         serializedVersion: 2
-        x: 2163
-        y: 281
-        width: 794
-        height: 546
+        x: 3072
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,20 +256,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fa1d950e34f765b20800000000000000
-      internalID: 3122823321131536815
+      spriteID: d6667b9f0d8cf8c30800000000000000
+      internalID: 4363927363813598829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SS_Stairs_4
+      name: SS_Font_4
       rect:
         serializedVersion: 2
-        x: 3203
-        y: 139
-        width: 787
-        height: 695
+        x: 4096
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -244,20 +278,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e609e01421936a440800000000000000
-      internalID: 4946703991276736622
+      spriteID: 1870ab46a594ef7b0800000000000000
+      internalID: -5188629068098435199
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SS_Stairs_5
+      name: SS_Font_5
       rect:
         serializedVersion: 2
-        x: 1153
-        y: 138
-        width: 766
-        height: 406
+        x: 5120
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -266,8 +300,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3a5ada2f3b0295290800000000000000
-      internalID: -7901248114002123357
+      spriteID: 90ae7e804d328f290800000000000000
+      internalID: -7856490156358374903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS_Font_6
+      rect:
+        serializedVersion: 2
+        x: 6144
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21431a6c145afee90800000000000000
+      internalID: -6994189994359180270
       vertices: []
       indices: 
       edges: []
@@ -276,7 +332,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: aedd1008f6e56b940ad6d0a69002c7c4
     internalID: 0
     vertices: []
     indices: 
@@ -286,12 +342,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SS_Stairs_0: -3520889655655071560
-      SS_Stairs_1: -537962846214435874
-      SS_Stairs_2: -5366776932969142023
-      SS_Stairs_3: 3122823321131536815
-      SS_Stairs_4: 4946703991276736622
-      SS_Stairs_5: -7901248114002123357
+      SS_Font_0: 4457526810774436124
+      SS_Font_1: 1705677984153725678
+      SS_Font_2: -2114992057096808743
+      SS_Font_3: 4363927363813598829
+      SS_Font_4: -5188629068098435199
+      SS_Font_5: -7856490156358374903
+      SS_Font_6: -6994189994359180270
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

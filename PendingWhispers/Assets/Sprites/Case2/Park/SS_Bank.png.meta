@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: fc62e9d3c9db4c94fa592143d80538a0
+guid: 1d9eb5f1148d73640a90652908ca15f7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1986983745861752194
-    second: S_Stairs_0
+      213: -6287854722700045729
+    second: SS_Bank_0
+  - first:
+      213: 7290332751048064774
+    second: SS_Bank_1
+  - first:
+      213: -7109273826694867056
+    second: SS_Bank_2
+  - first:
+      213: -4185098411319050438
+    second: SS_Bank_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +55,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 512
+  spritePixelsToUnits: 400
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -139,13 +148,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: S_Stairs_0
+      name: SS_Bank_0
       rect:
         serializedVersion: 2
-        x: 16
-        y: 60
-        width: 992
-        height: 958
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +163,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 285909a703f239b10800000000000000
-      internalID: 1986983745861752194
+      spriteID: f529336b17d0db8a0800000000000000
+      internalID: -6287854722700045729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS_Bank_1
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fbd90e2077c2560800000000000000
+      internalID: 7290332751048064774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SS_Bank_2
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097ded40f19c65d90800000000000000
+      internalID: -7109273826694867056
       vertices: []
       indices: 
       edges: []
@@ -164,7 +217,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: e104263689b273a4a95ce2f3f1677c41
     internalID: 0
     vertices: []
     indices: 
@@ -174,7 +227,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      S_Stairs_0: 1986983745861752194
+      SS_Bank_0: -6287854722700045729
+      SS_Bank_1: 7290332751048064774
+      SS_Bank_2: -7109273826694867056
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
