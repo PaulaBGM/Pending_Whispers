@@ -16221,7 +16221,7 @@ PrefabInstance:
       objectReference: {fileID: 429840027}
     - target: {fileID: 4668501307054832765, guid: bb3670226f9a3174dbace004dda2e93a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7177495405511165935, guid: bb3670226f9a3174dbace004dda2e93a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16269,7 +16269,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8899730034865719641, guid: bb3670226f9a3174dbace004dda2e93a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18573,7 +18573,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6206301773708376238, guid: 9fa505e015bee154bbc29c75d6069e02, type: 3}
       propertyPath: dialogues.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6206301773708376238, guid: 9fa505e015bee154bbc29c75d6069e02, type: 3}
       propertyPath: dialogues.Array.data[0].dialogue
@@ -18598,6 +18598,10 @@ PrefabInstance:
     - target: {fileID: 6206301773708376238, guid: 9fa505e015bee154bbc29c75d6069e02, type: 3}
       propertyPath: dialogues.Array.data[2].topicTitle
       value: The hook in the ceiling
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206301773708376238, guid: 9fa505e015bee154bbc29c75d6069e02, type: 3}
+      propertyPath: dialogues.Array.data[0].requiredFlags.Array.size
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6206301773708376238, guid: 9fa505e015bee154bbc29c75d6069e02, type: 3}
       propertyPath: dialogues.Array.data[2].requiredFlags.Array.size
@@ -19355,6 +19359,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: VictorNPC
       objectReference: {fileID: 0}
+    - target: {fileID: 1674840410080233230, guid: dee03ec63c7b5434c85b9a943250034e, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3398076570653338178, guid: dee03ec63c7b5434c85b9a943250034e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -19419,6 +19427,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5645831205723524707, guid: dee03ec63c7b5434c85b9a943250034e, type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386922390050776302, guid: dee03ec63c7b5434c85b9a943250034e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 593a02e5a67b75142995b4ef18129e55, type: 2}
     - target: {fileID: 8838088486761459269, guid: dee03ec63c7b5434c85b9a943250034e, type: 3}
       propertyPath: m_FlipX
       value: 1
@@ -23446,79 +23462,108 @@ PrefabInstance:
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1743288295344349784, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 159276298452400683, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_Name
-      value: RobeCord
+      value: ItemBase
       objectReference: {fileID: 0}
-    - target: {fileID: 6913659012784949347, guid: b24d33c812f09db4c8da48053f975929, type: 3}
-      propertyPath: discoveryText
-      value: A robe cord, hidden in the shadows.
-      objectReference: {fileID: 0}
-    - target: {fileID: 6913659012784949347, guid: b24d33c812f09db4c8da48053f975929, type: 3}
-      propertyPath: persistenceFlag
-      value: 
-      objectReference: {fileID: 11400000, guid: 7f2772c907204580baee07fec3e7f0a9, type: 2}
-    - target: {fileID: 6913659012784949347, guid: b24d33c812f09db4c8da48053f975929, type: 3}
-      propertyPath: <InventoryItem>k__BackingField
-      value: 
-      objectReference: {fileID: 11400000, guid: 9a04ea102197430d9ccce7441b67c4a7, type: 2}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.2
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.2
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.82
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalPosition.y
       value: -5.82
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7211262680953750532, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+    - target: {fileID: 3960333423193379362, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 6735833463994383162, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: m_Size.x
+      value: 3.4633822
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735833463994383162, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: m_Size.y
+      value: 4.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735833463994383162, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3521443743514171454, guid: 6e822ffc4523cf74195f12cd0e47473b, type: 3}
+    - target: {fileID: 6735833463994383162, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7366865146788054501, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7366865146788054501, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: m_Size.y
+      value: 3.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 9212796760382822865, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: hideOnPickup
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9212796760382822865, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: discoveryText
+      value: A robe cord, hidden in the shadows.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9212796760382822865, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: persistenceFlag
+      value: 
+      objectReference: {fileID: 11400000, guid: 7f2772c907204580baee07fec3e7f0a9, type: 2}
+    - target: {fileID: 9212796760382822865, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
+      propertyPath: <InventoryItem>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a04ea102197430d9ccce7441b67c4a7, type: 2}
+    m_RemovedComponents:
+    - {fileID: -3889464237674218480, guid: b24d33c812f09db4c8da48053f975929, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b24d33c812f09db4c8da48053f975929, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 97b094c9236d08d43a56bfee195cdf7d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
