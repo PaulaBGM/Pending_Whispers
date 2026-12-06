@@ -150,7 +150,7 @@ public class PlayerController_Actions : MonoBehaviour
         CheckInteraction();
         HandleHover();
     }
-    
+
     private void LateUpdate()
     {
         if (!agent.isOnNavMesh)

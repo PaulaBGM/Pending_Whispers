@@ -185,7 +185,9 @@ public class HubBoardController : MonoBehaviour
 
             bool unlockedByFlag = c.unlockFlag == null || (hasProgress && GameProgress.Instance.HasFlag(c.unlockFlag));
             bool notStartedYet = c.startedFlag == null || !(hasProgress && GameProgress.Instance.HasFlag(c.startedFlag));
-            bool show = unlockedByFlag && notStartedYet;
+            // Los casos aceptados o terminados se siguen viendo en la pizarra; solo pierden el boton
+            // de aceptar (ver OpenDetail). Antes se ocultaban al aceptarlos.
+            bool show = unlockedByFlag;
 
             Debug.Log($"[HubBoardController] Caso '{c.caseTitle}' (id={c.caseID}): " +
                 $"unlockFlag={(c.unlockFlag == null ? "null" : c.unlockFlag.id)}, " +
@@ -220,6 +222,10 @@ public class HubBoardController : MonoBehaviour
         // el crecimiento desde el centro (scale 0 0 -> 1 1). Reactivamos
         // también el picking, que estaba desactivado mientras el panel
         // estaba cerrado (ver comentario en SetupScaledPostit).
+        // Caso ya aceptado (o terminado): se puede consultar, pero no volver a aceptar.
+        if (acceptButton != null)
+            acceptButton.style.display = IsStarted(data) ? DisplayStyle.None : DisplayStyle.Flex;
+
         scaledPostit.pickingMode = PickingMode.Position;
         scaledPostit.SetEnabled(true);
         scaledPostit.BringToFront();
@@ -235,9 +241,19 @@ public class HubBoardController : MonoBehaviour
         scaledPostit.pickingMode = PickingMode.Ignore;
     }
 
+    private static bool IsStarted(CaseData data)
+    {
+        GameProgress progress = GameProgress.Instance;
+        if (data == null || progress == null)
+            return false;
+
+        return (data.startedFlag != null && progress.HasFlag(data.startedFlag))
+            || (data.completedFlag != null && progress.HasFlag(data.completedFlag));
+    }
+
     private void OnCaseAccepted(CaseData data)
     {
-        if (data == null) return;
+        if (data == null || IsStarted(data)) return;
 
         GameProgress progress = GameProgress.Instance;
 

@@ -5,6 +5,11 @@ public class CaseManager : BaseSingleton<CaseManager>
     [SerializeField] private CaseData currentCaseData;
     [SerializeField] private CaseOutcomeEventChannelSO onCaseResolved;
 
+    [Tooltip("Evento que resuelve el caso actual (lo lanzan los dialogos finales). " +
+             "Si se deja vacio, se usa el GameEventSO llamado \"ResolveCurrentCase\".")]
+    [SerializeField] private GameEventSO resolveCaseEvent;
+    private const string ResolveCaseEventName = "ResolveCurrentCase";
+
     private CaseRuntime currentCase;
 
     protected override void Awake()
@@ -20,12 +25,33 @@ public class CaseManager : BaseSingleton<CaseManager>
 
     private void Start()
     {
+        if (Instance != this)
+            return;
+
         if (GameProgress.Instance != null)
             GameProgress.Instance.OnFlagAdded += HandleFlagAdded;
+
+        // Cada escena trae su propio --GAMESYSTEMS-- con un CaseManager que se destruye por ser
+        // duplicado, y los GameEventListener de la escena llamaban a TryResolveCase sobre ESE
+        // (ya destruido): el caso nunca se resolvia y no llegaba EndCase1. Por eso el CaseManager
+        // que persiste escucha el evento directamente.
+        GameEventSO.AnyRaised += HandleGameEvent;
+    }
+
+    private void HandleGameEvent(GameEventSO evt)
+    {
+        bool isResolveEvent = resolveCaseEvent != null
+            ? evt == resolveCaseEvent
+            : evt != null && evt.name == ResolveCaseEventName;
+
+        if (isResolveEvent)
+            TryResolveCase();
     }
 
     protected override void OnDestroy()
     {
+        GameEventSO.AnyRaised -= HandleGameEvent;
+
         if (GameProgress.Instance != null)
             GameProgress.Instance.OnFlagAdded -= HandleFlagAdded;
 
@@ -65,11 +91,22 @@ public class CaseManager : BaseSingleton<CaseManager>
 
     public void TryResolveCase()
     {
-        if (currentCase == null || currentCase.isResolved)
+        if (currentCase == null)
+        {
+            Debug.Log("[Case] Se pidio resolver el caso, pero no hay ningun caso cargado.");
+            return;
+        }
+
+        if (currentCase.isResolved)
             return;
 
         if (!currentCase.CanResolve())
         {
+            var missing = new System.Collections.Generic.List<string>();
+            foreach (var clue in currentCase.data.requiredClues)
+                if (clue != null && !GameProgress.Instance.HasFlag(clue))
+                    missing.Add(clue.name);
+            Debug.Log($"[Case] '{currentCase.data.caseTitle}' no se puede resolver. Faltan estas pistas: {string.Join(", ", missing)}");
             UIGameEvents.RaiseFeedback("Faltan pistas...");
             return;
         }
@@ -88,6 +125,7 @@ public class CaseManager : BaseSingleton<CaseManager>
             }
         }
 
+        Debug.Log($"[Case] '{currentCase.data.caseTitle}': ningun outcome cumple sus requiredFlags.");
         UIGameEvents.RaiseFeedback("No has llegado a ninguna conclusión clara...");
     }
 

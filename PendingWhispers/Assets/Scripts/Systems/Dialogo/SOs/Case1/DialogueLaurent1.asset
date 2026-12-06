@@ -37,6 +37,7 @@ MonoBehaviour:
   - id: start
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "Ah, a visitor! And a living one, no less. Forgive me, ma ch\xE8re, I'd
       offer you a glass\u2026\nbut I haven't been able to hold one in fifty years."
     nextNodeID: 
@@ -68,6 +69,7 @@ MonoBehaviour:
   - id: 1
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "Vivienne\u2026 Now there was a vintage. Bold on the first note, unforgettable
       on the last.\nThey don't bottle voices like hers anymore."
     nextNodeID: 2
@@ -79,10 +81,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
-    expression: 0
+    expression: 2
   - id: 2
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: She called you her lover.
     nextNodeID: 3
     choices: []
@@ -93,10 +96,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
-    expression: 0
+    expression: 5
   - id: 3
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "Did she? Ma ch\xE8re, half of Paris claimed to love her, and she let them.\nA
       fine wine never asks who's drinking it."
     nextNodeID: 4
@@ -112,6 +116,7 @@ MonoBehaviour:
   - id: 4
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Where were you during the intermission?
     nextNodeID: 5
     choices: []
@@ -122,10 +127,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
-    expression: 0
+    expression: 5
   - id: 5
     speakerID: laurent
     testimony: {fileID: 11400000, guid: cca978fd0271823438891c08d9e8b73d, type: 2}
+    giveItem: {fileID: 0}
     text: 'In the ballroom, of course. Ten minutes of champagne and small talk with
       some dreadfully dull duchess.
 
@@ -143,6 +149,7 @@ MonoBehaviour:
   - id: 6
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "You look unconvinced. Do you have proof? Without it, ma ch\xE8re, an accusation
       is just\u2026 vinegar."
     nextNodeID: 6
@@ -178,10 +185,11 @@ MonoBehaviour:
       onSelectedEvent: {fileID: 0}
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 3
   - id: b1
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "Waker's Wark\u2026 from my private reserve. There was only one bottle,
       and I only ever gave it to one person."
     nextNodeID: c1
@@ -197,6 +205,7 @@ MonoBehaviour:
   - id: t1
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "That maid. Desir\xE9e never could look away from anything that concerned
       her lady."
     nextNodeID: c1
@@ -208,10 +217,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 3
   - id: v1
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "She\u2026 remembers the toast? After all these years.\nOf course she does.
       She never forgot anything that flattered her."
     nextNodeID: c1
@@ -227,6 +237,7 @@ MonoBehaviour:
   - id: r1
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "Put that away. \u2026She hated that portrait, you know. Said the painter
       got her left side wrong.\nIt changes nothing."
     nextNodeID: 6
@@ -238,10 +249,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 3
   - id: c1
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: "\u2026Fine. No more games."
     nextNodeID: c2
     choices: []
@@ -256,6 +268,7 @@ MonoBehaviour:
   - id: c2
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: 'I was with her in her dressing room. I brought the rum, like before every
       performance.
 
@@ -269,10 +282,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 2
   - id: c3
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: She was terrified that night. She drank too fast. She hadn't eaten since
       morning.
     nextNodeID: c4
@@ -288,6 +302,7 @@ MonoBehaviour:
   - id: c4
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: I left before the intermission ended. No one could see us leave that room
       together.
     nextNodeID: c5
@@ -299,10 +314,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 2
   - id: c5
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: 'When she didn''t come back on stage, I went looking for her. I found her
       on the floor.
 
@@ -316,10 +332,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 2
   - id: c6
     speakerID: laurent
     testimony: {fileID: 11400000, guid: 7b7cc17f5e9834f45ac46ee8145a490c, type: 2}
+    giveItem: {fileID: 0}
     text: "I tried to save her. I held her, begged her to breathe\u2026\nHer breath
       was sweet. Strawberries. I thought it was her perfume."
     nextNodeID: c7
@@ -331,10 +348,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 2
   - id: c7
     speakerID: laurent
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: 'Fifty years believing my rum killed her. I suppose that''s why I''m still
       here.
 
@@ -348,10 +366,11 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 2
   - id: c8
     speakerID: lyra
     testimony: {fileID: 0}
+    giveItem: {fileID: 0}
     text: Rum doesn't smell of strawberries, Laurent.
     nextNodeID: 
     choices: []
@@ -363,4 +382,4 @@ MonoBehaviour:
     evidenceOptions: []
     wrongEvidenceNodeID: 
     wrongEvidenceFeedback: Laurent swirls an empty glass, unimpressed.
-    expression: 0
+    expression: 5
