@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -25,6 +26,28 @@ public class UIT_MainMenuController : MonoBehaviour
 
     [Header("Save")]
     [SerializeField] private int saveSlot = 0;
+
+    // ---------------- PRUEBAS: EMPEZAR DESDE UN CAPÍTULO ----------------
+    // Solo para probar. Al pulsar Start se añaden los flags del capítulo elegido
+    // (como si los anteriores ya estuvieran jugados) y se carga su escena.
+    // DESACTIVAR (useChapterStart = false) antes de entregar.
+    [System.Serializable]
+    private class ChapterStart
+    {
+        public string label = "Caso 2";
+        [Tooltip("Flags que tendría el jugador al llegar a este punto (p. ej. EndCase1, MapUnlocked...).")]
+        public List<FlagSO> flags = new();
+        [Tooltip("Opcional. Caso que se carga como activo. Vacío = se acepta en la pizarra como siempre.")]
+        public CaseData activeCase;
+        [Tooltip("Opcional. Escena donde empezar. Vacío = la escena normal de partida nueva.")]
+        public string sceneName;
+    }
+
+    [Header("Pruebas: empezar desde un capítulo")]
+    [SerializeField] private bool useChapterStart;
+    [Tooltip("Índice de la lista de abajo (0 = el primero).")]
+    [SerializeField] private int chapterIndex;
+    [SerializeField] private List<ChapterStart> chapterStarts = new();
 
     private UIDocument document;
     private Button startButton;
@@ -110,10 +133,37 @@ public class UIT_MainMenuController : MonoBehaviour
         // If CaseManager survived from a previous run, its Awake won't run again,
         // so the starting case is loaded here. If it doesn't exist yet, its own
         // Awake will load the case assigned in its inspector.
+        ChapterStart chapter = GetChapterStart();
+
+        if (chapter != null)
+        {
+            Debug.LogWarning($"[UIT_MainMenu] PRUEBA: empezando desde '{chapter.label}'. " +
+                             "Desactiva 'Use Chapter Start' antes de entregar.", this);
+
+            if (GameProgress.Instance != null)
+                foreach (FlagSO flag in chapter.flags)
+                    GameProgress.Instance.AddFlag(flag);
+
+            if (CaseManager.Instance != null && chapter.activeCase != null)
+                CaseManager.Instance.LoadCase(chapter.activeCase);
+
+            SceneController.Instance.LoadScene(
+                string.IsNullOrEmpty(chapter.sceneName) ? firstSceneName : chapter.sceneName);
+            return;
+        }
+
         if (CaseManager.Instance != null && startingCase != null)
             CaseManager.Instance.LoadCase(startingCase);
 
         SceneController.Instance.LoadScene(firstSceneName);
+    }
+
+    private ChapterStart GetChapterStart()
+    {
+        if (!useChapterStart || chapterIndex < 0 || chapterIndex >= chapterStarts.Count)
+            return null;
+
+        return chapterStarts[chapterIndex];
     }
 
     // ---------------- LOAD ----------------

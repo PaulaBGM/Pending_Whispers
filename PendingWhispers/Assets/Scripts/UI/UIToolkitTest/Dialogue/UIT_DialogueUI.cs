@@ -104,6 +104,7 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
     private Label receivedName;
     private Label receivedDescription;
     private VisualElement presentEvidenceButton;
+    private Button journalButton;
     private VisualElement continueIndicator;
 
     private readonly List<ChoiceEntry> choiceEntries = new();
@@ -189,7 +190,7 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
         // Clic en cualquier parte del panel = avanzar. Las opciones paran la propagación.
         dialogueRoot.RegisterCallback<ClickEvent>(OnDialogueClicked);
 
-        var journalButton = Optional<Button>(journalButtonName);
+        journalButton = Optional<Button>(journalButtonName);
         if (journalButton != null)
             journalButton.clicked += OnJournalButtonClicked;
 
@@ -333,6 +334,10 @@ public class UIT_DialogueUI : MonoBehaviour, IDialogueView
     {
         evidenceAllowed = visible;
         presentEvidenceButton?.SetEnabled(visible);
+
+        // El boton del cuaderno solo aparece cuando el nodo admite presentar pruebas.
+        if (journalButton != null)
+            journalButton.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
     }
 
     public void OpenEvidencePicker()

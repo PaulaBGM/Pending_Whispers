@@ -13,13 +13,28 @@ MonoBehaviour:
   m_Name: Case2
   m_EditorClassIdentifier: 
   caseTitle: The Unknown Man
-  caseDescription: 
+  caseDescription: A man with no memory wanders the Buttes-Chaumont park. Nobody
+    knows his name or how he died. Find out who he was and help him rest.
   caseIcon: {fileID: 0}
-  objectives: []
+  objectives:
+  - objectiveText: Talk with Lucien
+    completedFlag: {fileID: 11400000, guid: 206842efdc21d9c45b2f76249fd6fb06, type: 2}
+  - objectiveText: Explore the park
+    completedFlag: {fileID: 11400000, guid: d9e239e506d156047955d077514f8962, type: 2}
+  - objectiveText: Find out who the man is
+    completedFlag: {fileID: 11400000, guid: 93d76bf029404734a957e0bd0a92fd71, type: 2}
+  - objectiveText: Help him remember his name
+    completedFlag: {fileID: 11400000, guid: 0d41bf84e093f564188be5d9a0822ac5, type: 2}
+  - objectiveText: Get into the apartment
+    completedFlag: {fileID: 11400000, guid: e9bf182ad02175945832cbb391e849cf, type: 2}
+  - objectiveText: Search the apartment
+    completedFlag: {fileID: 11400000, guid: 1e5e10a4e3494904ca64501ce4d6d0cc, type: 2}
+  - objectiveText: Help Auguste find peace
+    completedFlag: {fileID: 11400000, guid: d2cc53ba369500c46a8a1b14bea0518c, type: 2}
   hypothesis: {fileID: 11400000, guid: 500038d9dc584357b4f0a4559590177b, type: 2}
   caseID: Case 2 - No Name
   unlockFlag: {fileID: 11400000, guid: 206842efdc21d9c45b2f76249fd6fb06, type: 2}
-  startedFlag: {fileID: 0}
+  startedFlag: {fileID: 11400000, guid: 7fe33adac75e4a75b7bd12e8c51667aa, type: 2}
   completedFlag: {fileID: 11400000, guid: d2cc53ba369500c46a8a1b14bea0518c, type: 2}
   requiredClues:
   - {fileID: 11400000, guid: 445547ef5d114b70b480ea9bad44c82c, type: 2}
@@ -35,11 +50,20 @@ MonoBehaviour:
   - outcomeID: goodcase2
     requiredFlags:
     - {fileID: 11400000, guid: 6ec69a5482676ab41947d8fa418403b8, type: 2}
-    resultingFlags: []
-    feedbackText: you did it!!
-    reputationReward: 0
-  requesterName: 
-  requesterLocation: 
-  requestSummary: 
-  baseReputationReward: 100
-  cardColor: {r: 1, g: 1, b: 1, a: 1}
+    resultingFlags:
+    - {fileID: 11400000, guid: d2cc53ba369500c46a8a1b14bea0518c, type: 2}
+    feedbackText: Auguste remembers who he was. He can finally rest.
+    reputationReward: 2
+  - outcomeID: badcase2
+    requiredFlags:
+    - {fileID: 11400000, guid: ac568c9e5533d9148b70c171814aebb8, type: 2}
+    resultingFlags:
+    - {fileID: 11400000, guid: d2cc53ba369500c46a8a1b14bea0518c, type: 2}
+    feedbackText: The truth stays buried, and Auguste with it.
+    reputationReward: -2
+  requesterName: Lucien Doute
+  requesterLocation: Buttes-Chaumont park
+  requestSummary: A ghost with no memory has been seen in the park. Lucien wants
+    us to find out who he was.
+  baseReputationReward: 35
+  cardColor: {r: 0.96, g: 0.89, b: 0.72, a: 1}
