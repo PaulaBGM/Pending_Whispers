@@ -14,6 +14,12 @@ public class NPC : MonoBehaviour, IInteractable
 
     public List<DialogueCondition> dialogues;
 
+    [Header("Aparicion")]
+    [Tooltip("Opcional. Si se asigna, el NPC esta oculto (sin sprites ni colisiones) hasta que se activa esta flag.")]
+    [SerializeField] private FlagSO appearFlag;
+
+    private bool isHidden;
+
     private readonly List<DialogueCondition> validDialoguesCache = new();
 
     private NPCExpressions expressions;
@@ -29,6 +35,46 @@ public class NPC : MonoBehaviour, IInteractable
 
         // Busca el emitter en el mismo GameObject
         audioEmitter = GetComponent<StudioEventEmitter>();
+    }
+
+    private void Start()
+    {
+        // En Start y no en Awake: al cargar partida los flags se restauran despues del Awake de la escena.
+        if (appearFlag == null || GameProgress.Instance == null)
+            return;
+
+        if (GameProgress.Instance.HasFlag(appearFlag))
+            return;
+
+        SetHidden(true);
+        GameProgress.Instance.OnFlagAdded += HandleFlagAdded;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameProgress.Instance != null)
+            GameProgress.Instance.OnFlagAdded -= HandleFlagAdded;
+    }
+
+    private void HandleFlagAdded(FlagSO flag)
+    {
+        if (flag != appearFlag)
+            return;
+
+        GameProgress.Instance.OnFlagAdded -= HandleFlagAdded;
+        SetHidden(false);
+    }
+
+    /// <summary>Oculta o muestra el NPC sin desactivar el GameObject (para poder seguir escuchando la flag).</summary>
+    private void SetHidden(bool hidden)
+    {
+        isHidden = hidden;
+
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+            r.enabled = !hidden;
+
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>(true))
+            c.enabled = !hidden;
     }
 
     public string DialogueId => !string.IsNullOrWhiteSpace(npcId) ? npcId.Trim() : name;
@@ -75,6 +121,9 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void Interact(PlayerController_Actions player)
     {
+        if (isHidden)
+            return;
+
         List<DialogueCondition> validDialogues = GetValidDialogues();
 
         if (validDialogues.Count == 0)

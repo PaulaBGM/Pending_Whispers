@@ -34,9 +34,21 @@ public class SpectralDetectionSystem : MonoBehaviour
     private void Awake()
     {
         if (Instance == null)
+        {
             Instance = this;
-        else
-            Destroy(gameObject);
+        }
+        else if (Instance != this)
+        {
+            // Solo se quita este componente duplicado, no su GameObject: el jugador lleva uno
+            // y si la escena tiene otro, Destroy(gameObject) se llevaba al jugador entero.
+            Destroy(this);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     private void OnEnable()

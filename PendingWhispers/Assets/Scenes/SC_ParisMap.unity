@@ -4748,6 +4748,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2031014867752415470, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6389989939793164160, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6497148607318854904, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
       propertyPath: speed
       value: 200000
@@ -4835,6 +4843,10 @@ PrefabInstance:
     - target: {fileID: 8371617720087146365, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
       propertyPath: m_Name
       value: MapMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 8371617720087146365, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

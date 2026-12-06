@@ -14,6 +14,10 @@ public class UIT_HypothesisController : MonoBehaviour
 
     private HypothesisData hypothesisData;
 
+    // Cada caso puede tener sus propias flags en su HypothesisData; si no, se usan las del controlador.
+    private FlagSO CorrectFlag => hypothesisData != null && hypothesisData.correctFlag != null ? hypothesisData.correctFlag : correctHypothesisFlag;
+    private FlagSO WrongFlag => hypothesisData != null && hypothesisData.wrongFlag != null ? hypothesisData.wrongFlag : wrongHypothesisFlag;
+
     // NUNCA sera null
     private string[] currentHypothesis = System.Array.Empty<string>();
 
@@ -95,13 +99,13 @@ public class UIT_HypothesisController : MonoBehaviour
 
         if (IsCorrect())
         {
-            if (correctHypothesisFlag != null)
-                GameProgress.Instance?.AddFlag(correctHypothesisFlag);
+            if (CorrectFlag != null)
+                GameProgress.Instance?.AddFlag(CorrectFlag);
         }
         else
         {
-            if (wrongHypothesisFlag != null)
-                GameProgress.Instance?.AddFlag(wrongHypothesisFlag);
+            if (WrongFlag != null)
+                GameProgress.Instance?.AddFlag(WrongFlag);
         }
         UIFeedbackManager.Instance?.ShowMessage("Hypothesis recorded.");
     }
