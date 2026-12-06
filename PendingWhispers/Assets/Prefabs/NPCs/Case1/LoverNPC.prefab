@@ -80,21 +80,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e66da9ea65fd894fa0adb9c8bb1eae6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  npcId: case01_lover
-  displayName: "Laurent DuRh\xFBm"
+  npcId: case02_lost
+  displayName: 
   playerCharacterId: lyra
   dialogues:
-  - dialogue: {fileID: 11400000, guid: d5172db14989cc64580cefbcfa9b23b4, type: 2}
-    topicTitle: 
-    topicId: case1_laurent2
-    hideSeenCheckmark: 0
-    requiredFlags:
-    - {fileID: 11400000, guid: 554eb40ad28579549a9e386ce47a0b5c, type: 2}
-  - dialogue: {fileID: 11400000, guid: 16ee1d005ee95a9498476500253815b0, type: 2}
-    topicTitle: About what happened
-    topicId: case1_laurent1
+  - dialogue: {fileID: 11400000, guid: 28729d6db8ca4f54e80cbad9e3f911a8, type: 2}
+    topicTitle: Who are you?
+    topicId: 
     hideSeenCheckmark: 0
     requiredFlags: []
+  - dialogue: {fileID: 11400000, guid: 3d2a154519006fc43b7933c910eb92d9, type: 2}
+    topicTitle: How are you?
+    topicId: 
+    hideSeenCheckmark: 1
+    requiredFlags:
+    - {fileID: 11400000, guid: d9e239e506d156047955d077514f8962, type: 2}
+  - dialogue: {fileID: 11400000, guid: 1487e8bd1dcccca47bada077b708232d, type: 2}
+    topicTitle: Your Name
+    topicId: 
+    hideSeenCheckmark: 0
+    requiredFlags:
+    - {fileID: 11400000, guid: 93d76bf029404734a957e0bd0a92fd71, type: 2}
+  - dialogue: {fileID: 11400000, guid: 35fc9bdebf7aabd4ebc8b483f206d785, type: 2}
+    topicTitle: Colette and Armand
+    topicId: 
+    hideSeenCheckmark: 0
+    requiredFlags:
+    - {fileID: 11400000, guid: e9bf182ad02175945832cbb391e849cf, type: 2}
+  - dialogue: {fileID: 11400000, guid: a1cba826770936b4d8cf891d3bda6d13, type: 2}
+    topicTitle: I know what happened
+    topicId: 
+    hideSeenCheckmark: 0
+    requiredFlags:
+    - {fileID: 11400000, guid: 1e5e10a4e3494904ca64501ce4d6d0cc, type: 2}
+  - dialogue: {fileID: 11400000, guid: 57ebe2f3a529d9041aa0946a2f9911ac, type: 2}
+    topicTitle: Goodbye
+    topicId: 
+    hideSeenCheckmark: 0
+    requiredFlags:
+    - {fileID: 11400000, guid: 6ec69a5482676ab41947d8fa418403b8, type: 2}
 --- !u!70 &7523711675287066149
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -212,7 +236,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6678311247587374915, guid: 20253dc8f9d96f94787a6cd72fb9e176, type: 3}
+  m_Sprite: {fileID: -4827551685403429304, guid: 0c6d137d0ee275b4d839df4a99b459c8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -233,7 +257,7 @@ Animator:
   m_GameObject: {fileID: 6088686172573683831}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 824a4f3fe880ffd468f5c41cd0b49fdf, type: 2}
+  m_Controller: {fileID: 9100000, guid: 3fdaff1b643d16042a702d5d3ca28494, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -275,7 +299,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.431
   m_Color: {r: 0.49519405, g: 0.89938504, b: 0.9811321, a: 1}
-  m_Intensity: 5
+  m_Intensity: 1.2
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -299,7 +323,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 1
+  m_PointLightOuterRadius: 1.38
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1

@@ -1,0 +1,423 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 772d907194c90e1499655d8cccb4f43c, type: 3}
+  m_Name: C2_DialogueApartment
+  m_EditorClassIdentifier: 
+  characters:
+  - id: lyra
+    displayName: Lyra
+    portrait: {fileID: 0}
+    isLeftSide: 1
+    neutral: {fileID: 6795179555359847349, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    happy: {fileID: -1103926389690433412, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    sad: {fileID: 21300000, guid: c00d9d5beefb325458cb48dfca4219c7, type: 3}
+    angry: {fileID: 0}
+    surprised: {fileID: -8241981511714330664, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    thinking: {fileID: 3356771313395980172, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+  nodes:
+  - id: start
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: So this is where they lived. Twenty years, and nobody has touched a thing.
+    nextNodeID: 1
+    choices: []
+    requiredFlags:
+    - {fileID: 11400000, guid: e9bf182ad02175945832cbb391e849cf, type: 2}
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 1
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Smells like it, too.
+    nextNodeID: 2
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 1
+  - id: 2
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: There's a hook in the ceiling. Who puts a hook right above a chaise longue?
+    nextNodeID: 3
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: 3
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Someone who planned to hang something heavy. Or someone.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: hub
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Find me something that explains it, Mademoiselle Durand.
+    nextNodeID: 
+    choices:
+    - text: I'll come back later.
+      nextNodeID: 
+      addFlags: []
+      requiredFlags: []
+      requiredReputation: 0
+      reputationChange: 0
+      onSelectedEvent: {fileID: 0}
+      endsDialogue: 1
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 1
+    evidenceOptions:
+    - item: {fileID: 11400000, guid: 9a04ea102197430d9ccce7441b67c4a7, type: 2}
+      nextNodeID: rope1
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    - item: {fileID: 11400000, guid: 957460d5342e4b9f9cae03a2a86bcca3, type: 2}
+      nextNodeID: a_trunk
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    - item: {fileID: 11400000, guid: 1272607ee6fe42aa91de3bbb76cde36e, type: 2}
+      nextNodeID: a_aut
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    - item: {fileID: 11400000, guid: be464c2b3be848c6a8b8aac75077ba11, type: 2}
+      nextNodeID: a_key
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    - item: {fileID: 11400000, guid: f4569b616d087fe4388a84e497d2f2b3, type: 2}
+      nextNodeID: a_t3
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Victor sighs. "That explains nothing."
+    expression: 0
+  - id: rope1
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: This was hidden under a loose floorboard. A robe cord.
+    nextNodeID: rope2
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: rope2
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: "Frayed in the middle. Pulled hard, over something narrow\u2026 like a
+      pulley."
+    nextNodeID: rope3
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: rope3
+    speakerID: victor
+    testimony: {fileID: 11400000, guid: 57aa4b086ade1474e9304fa9f18e3934, type: 2}
+    giveItem: {fileID: 0}
+    text: The autopsy said his larynx was crushed. A cord around the neck, passed
+      over that hook. One person keeps him seated, the other pulls.
+    nextNodeID: rope4
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: rope4
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: "Colette sat him down on the chaise longue\u2026 and Armand was waiting
+      behind the curtain."
+    nextNodeID: rope5
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 2
+  - id: rope5
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: A pretty girl, a comfortable seat, and an old man who never saw it coming.
+      The oldest trap in Paris.
+    nextNodeID: rope6
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: rope6
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: But why? He was a bailiff, not a rich man.
+    nextNodeID: rope7
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: rope7
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Bailiffs carry other people's money. Perdu took it home every night, except
+      on Fridays. On Fridays, he left it in his office.
+    nextNodeID: rope8
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: rope8
+    speakerID: victor
+    testimony: {fileID: 11400000, guid: d06c6784f9d975047829445965af3352, type: 2}
+    giveItem: {fileID: 0}
+    text: He died on a Friday. They killed him for money he didn't have on him.
+    nextNodeID: rope9
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: rope9
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: So they murdered a man for empty pockets.
+    nextNodeID: rope10
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 3
+  - id: rope10
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Do you think Colette wanted this? Or did Armand force her into it?
+    nextNodeID: rope11
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: rope11
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: She lured him here. She sat him down. The facts say she was an accomplice.
+    nextNodeID: rope12
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: rope12
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: The facts don't know what it's like to be afraid of someone, Lejuste.
+    nextNodeID: rope13
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 2
+  - id: rope13
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Fear isn't evidence, Doute.
+    nextNodeID: rope14
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: rope14
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: "\u2026Then I'll have to decide what to tell Auguste."
+    nextNodeID: 
+    choices: []
+    requiredFlags: []
+    onEnterFlags:
+    - {fileID: 11400000, guid: 1e5e10a4e3494904ca64501ce4d6d0cc, type: 2}
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: a_trunk
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: They packed him in here, I'd wager. But the trunk tells us where he went,
+      not how he died.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: a_aut
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: 'Strangled, yes. The question is: with what?'
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: a_key
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: That key already did its job. Look for something new.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: a_t3
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Auguste told me Colette invited him to her home one evening. He walked
+      in here of his own free will.
+    nextNodeID: a_t3b
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: a_t3b
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Then she was the bait. Good. Now prove how they did it.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0

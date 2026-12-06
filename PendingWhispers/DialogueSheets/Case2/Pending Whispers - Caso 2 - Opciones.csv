@@ -1,0 +1,18 @@
+dialogue,nodeId,text,next,requiredFlags,addFlags,onSelectedEvent,endsDialogue,requiredReputation,reputationChange
+C2_Dialogue1Perdu,1,"I'm Lyra. I'm a medium, and a detective in training.",3,,,,FALSE,0,0
+C2_Dialogue1Perdu,1,I'll come back later.,,,,,TRUE,0,0
+C2_Dialogue1Perdu,4,"Let me help you, sir.",6,,,,FALSE,0,0
+C2_Dialogue1Perdu,4,Then I'll find it for you.,6,,,,FALSE,0,0
+C2_DialogueIdlePerdu,start,"I haven't given up on you yet, sir.",2,,,,FALSE,0,0
+C2_DialogueIdlePerdu,start,I'll come back later.,,,,,TRUE,0,0
+C2_Dialogue2Lucien,5,"Auguste Perdu, bailiff. Missing two weeks before the body was found.",6,,,,FALSE,0,0
+C2_Dialogue2Lucien,5,"Henri Ailleurs, wine merchant. Missing a year before the body was found.",7,,,,FALSE,0,0
+C2_Dialogue2Lucien,5,"Jules Tardif, carpenter. Missing a month after the body was found.",7,,,,FALSE,0,0
+C2_Dialogue1Victor,hub,I'll come back later.,,,,,TRUE,0,0
+C2_DialogueApartment,hub,I'll come back later.,,,,,TRUE,0,0
+C2_DialogueTransform,1,"Armand Profit strangled you in Colette's flat, for money you didn't have on you.",2,C2_CORRECT_HYPOTHESIS,,,FALSE,0,0
+C2_DialogueTransform,1,You were robbed and killed by a stranger in the park.,w1,C2_WRONG_HYPOTHESIS,,,FALSE,0,-5
+C2_DialogueTransform,3,She lured you there. She knew what Armand would do.,t1,,,,FALSE,0,0
+C2_DialogueTransform,3,Armand used her. She had no choice.,c1,,,,FALSE,0,0
+C2_DialogueTransform,3,She brought you here. Whether she wanted to… only she knows.,b1,,,,FALSE,0,0
+C2_DialogueVictorEnd,5,"Goodbye, Lejuste.",,,,ResolveCurrentCase,TRUE,0,0

@@ -9,7 +9,7 @@ public class ExitToMap : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Player detectado");
-            SceneController.Instance.LoadScene("Map");
+            SceneController.Instance.LoadScene("SC_ParisMap");
         }
     }
 }

@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 772d907194c90e1499655d8cccb4f43c, type: 3}
+  m_Name: C2_Dialogue1Lucien
+  m_EditorClassIdentifier: 
+  characters:
+  - id: lyra
+    displayName: Lyra
+    portrait: {fileID: 0}
+    isLeftSide: 1
+    neutral: {fileID: 6795179555359847349, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    happy: {fileID: -1103926389690433412, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    sad: {fileID: 21300000, guid: c00d9d5beefb325458cb48dfca4219c7, type: 3}
+    angry: {fileID: 0}
+    surprised: {fileID: -8241981511714330664, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    thinking: {fileID: 3356771313395980172, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+  - id: doute
+    displayName: Lucien Doute
+    portrait: {fileID: 2899550184286410116, guid: 425fc154596587b4893db3922f8e9a6e, type: 3}
+    isLeftSide: 1
+    neutral: {fileID: -2948329678205919182, guid: 6006d0e95a4131447bc2f152a9c19a52, type: 3}
+    happy: {fileID: -6369639074217445480, guid: 6006d0e95a4131447bc2f152a9c19a52, type: 3}
+    sad: {fileID: 2947994584499840619, guid: 6006d0e95a4131447bc2f152a9c19a52, type: 3}
+    angry: {fileID: -6205380598241858013, guid: 6006d0e95a4131447bc2f152a9c19a52, type: 3}
+    surprised: {fileID: 0}
+    thinking: {fileID: 0}
+  nodes:
+  - id: start
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Good first case. You might turn out to be good at this after all.
+    nextNodeID: 1
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 1
+  - id: 1
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: But don't get too excited. That was an easy one. Not everything is that
+      simple.
+    nextNodeID: 2
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 2
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Anyway, I've found a case for you. I'll help you out on this one, just
+      so you don't come crying to me when you've made a mess of things and the ghosts
+      hate you.
+    nextNodeID: 3
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 3
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: 'Really? You''ll come with me? '
+    nextNodeID: 4
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 4
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Sure, why not? This place reeks. I need some air. I've noted the details
+      of the case on the board.
+    nextNodeID: 
+    choices: []
+    requiredFlags: []
+    onEnterFlags:
+    - {fileID: 11400000, guid: 206842efdc21d9c45b2f76249fd6fb06, type: 2}
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0

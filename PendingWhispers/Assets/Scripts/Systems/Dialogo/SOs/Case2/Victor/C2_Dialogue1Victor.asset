@@ -1,0 +1,528 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 772d907194c90e1499655d8cccb4f43c, type: 3}
+  m_Name: C2_Dialogue1Victor
+  m_EditorClassIdentifier: 
+  characters:
+  - id: lyra
+    displayName: Lyra
+    portrait: {fileID: 0}
+    isLeftSide: 1
+    neutral: {fileID: 6795179555359847349, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    happy: {fileID: -1103926389690433412, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    sad: {fileID: 21300000, guid: c00d9d5beefb325458cb48dfca4219c7, type: 3}
+    angry: {fileID: 0}
+    surprised: {fileID: -8241981511714330664, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+    thinking: {fileID: 3356771313395980172, guid: 40d62a340747ee84c8946e698480bdf6, type: 3}
+  nodes:
+  - id: start
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Lucien Doute. I was told you'd crawled out of your hole. I didn't believe
+      it.
+    nextNodeID: 1
+    choices: []
+    requiredFlags:
+    - {fileID: 11400000, guid: 0d41bf84e093f564188be5d9a0822ac5, type: 2}
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 1
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: "Lejuste. The S\xFBret\xE9's golden boy. Shouldn't you be polishing someone's
+      medals?"
+    nextNodeID: 2
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 3
+  - id: 2
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Someone requested the missing persons files from twenty years ago. Files
+      I happen to be reviewing.
+    nextNodeID: 3
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 3
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: And now that same someone is poking around the Buttes-Chaumont case. So
+      here I am.
+    nextNodeID: 4
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: 4
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: You're here about the man without a name?
+    nextNodeID: 5
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 4
+  - id: 5
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: And you must be Mademoiselle Durand. The girl who talks to the dead.
+    nextNodeID: 6
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 6
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Only the ones who talk back.
+    nextNodeID: 7
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 1
+  - id: 7
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Charming. I prefer evidence. It doesn't lie, and it doesn't need a medium.
+    nextNodeID: 8
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 8
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: We know who he was. Auguste Perdu, a bailiff. He went missing two weeks
+      before the body was found.
+    nextNodeID: 9
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: 9
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: ...Perdu. The dates match.
+    nextNodeID: 10
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 4
+  - id: 10
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 11400000, guid: 957460d5342e4b9f9cae03a2a86bcca3, type: 2}
+    text: Then you'll want to see this. It's been gathering dust in the police depot
+      for twenty years.
+    nextNodeID: 11
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 11
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 11400000, guid: 1272607ee6fe42aa91de3bbb76cde36e, type: 2}
+    text: A trunk, found smashed a few steps from the body. And the autopsy report.
+      Strangled. Nobody ever looked further.
+    nextNodeID: 12
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: 12
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: The lock is intact, but the key was never found. Without it, I can't prove
+      the body was ever inside.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: hub
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Unless you've found something I haven't?
+    nextNodeID: 
+    choices:
+    - text: I'll come back later.
+      nextNodeID: 
+      addFlags: []
+      requiredFlags: []
+      requiredReputation: 0
+      reputationChange: 0
+      onSelectedEvent: {fileID: 0}
+      endsDialogue: 1
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 1
+    evidenceOptions:
+    - item: {fileID: 11400000, guid: be464c2b3be848c6a8b8aac75077ba11, type: 2}
+      nextNodeID: key1
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    - item: {fileID: 11400000, guid: 7ab34a2950ec492eaef2470557928ead, type: 2}
+      nextNodeID: v_reg
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    - item: {fileID: 11400000, guid: 1272607ee6fe42aa91de3bbb76cde36e, type: 2}
+      nextNodeID: v_aut
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    - item: {fileID: 11400000, guid: 957460d5342e4b9f9cae03a2a86bcca3, type: 2}
+      nextNodeID: v_trunk
+      addFlags: []
+      onSelectedEvent: {fileID: 0}
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Victor raises an eyebrow. "Is that the best you have?"
+    expression: 0
+  - id: key1
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: I found this in the bushes, right where they found him.
+    nextNodeID: key2
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: key2
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: ...It fits.
+    nextNodeID: key3
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 4
+  - id: key3
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Twenty years, and the police missed a key in a bush. I'm shocked.
+    nextNodeID: key4
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 1
+  - id: key4
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: The police missed it. She didn't. How did you know where to look?
+    nextNodeID: key5
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: key5
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Let's just say I had help.
+    nextNodeID: key6
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 1
+  - id: key6
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Hm.
+    nextNodeID: key7
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: key7
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: There's a shipping label on the side. Most of it is gone, but the shop's
+      name survived. A trunk maker in London.
+    nextNodeID: key8
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: key8
+    speakerID: victor
+    testimony: {fileID: 11400000, guid: a4a1876744f17b14ba801bf6a4951d92, type: 2}
+    giveItem: {fileID: 0}
+    text: 'I sent a telegram this morning. The English keep good records. The trunk
+      was bought by a couple: Monsieur Armand Profit and Mademoiselle Colette Alibi.'
+    nextNodeID: key9
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: key9
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Nobody buys a trunk that size two weeks before a man disappears by accident.
+    nextNodeID: key10
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: key10
+    speakerID: lyra
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Do we know where they lived?
+    nextNodeID: key11
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 5
+  - id: key11
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: A flat near the Madeleine. Sealed since they left Paris, the day after
+      Perdu vanished.
+    nextNodeID: key12
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: key12
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: 'I can get us in. On one condition: I see everything you see.'
+    nextNodeID: key13
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: key13
+    speakerID: doute
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Careful, Lejuste. You might start believing in ghosts.
+    nextNodeID: key14
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 1
+  - id: key14
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: I believe in results, Doute. Tomorrow, at the Madeleine.
+    nextNodeID: 
+    choices: []
+    requiredFlags: []
+    onEnterFlags:
+    - {fileID: 11400000, guid: e9bf182ad02175945832cbb391e849cf, type: 2}
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: v_reg
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: My own files, I assume. You could have just asked.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: v_aut
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: I handed you that a minute ago, Mademoiselle. Do keep up.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
+  - id: v_trunk
+    speakerID: victor
+    testimony: {fileID: 0}
+    giveItem: {fileID: 0}
+    text: Yes. It's a trunk. I had noticed.
+    nextNodeID: hub
+    choices: []
+    requiredFlags: []
+    onEnterFlags: []
+    onEnterEvents: []
+    allowsEvidencePresentation: 0
+    evidenceOptions: []
+    wrongEvidenceNodeID: 
+    wrongEvidenceFeedback: Eso no parece relevante ahora mismo.
+    expression: 0
