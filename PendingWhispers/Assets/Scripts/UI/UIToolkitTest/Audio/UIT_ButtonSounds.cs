@@ -37,6 +37,7 @@ public class UIT_ButtonSounds : MonoBehaviour
     [SerializeField] private EventReference clickEvent;
     [Tooltip("Opcional: vacío = sin sonido al pasar el ratón.")]
     [SerializeField] private EventReference hoverEvent;
+    [SerializeField] private EventReference mapButtonHoverEvent;
 
     [Header("Botones concretos")]
     [SerializeField] private List<ButtonSoundOverride> overrides = new();
@@ -45,6 +46,7 @@ public class UIT_ButtonSounds : MonoBehaviour
     [Tooltip("Escribe en consola cada sonido que reproduce.")]
     [SerializeField] private bool logPlays = false;
 
+    [SerializeField] private EventReference mapButtonClickEvent;
     // Cada cuántos frames se buscan botones nuevos en el documento.
     private const int ScanInterval = 15;
 
@@ -105,33 +107,35 @@ public class UIT_ButtonSounds : MonoBehaviour
         scratch.Clear();
         root.Query<Button>().ToList(scratch);
 
-        int added = 0;
         foreach (Button button in scratch)
         {
             if (clickHandlers.ContainsKey(button))
                 continue;
 
             Button captured = button;
+
+            // CLICK: siempre se registra, independientemente de la clase.
             Action onClick = () => OnButtonClicked(captured);
             captured.clicked += onClick;
             clickHandlers[captured] = onClick;
 
-            if (!hoverEvent.IsNull)
+            // HOVER: sonido diferente según la clase.
+            EventReference selectedHoverEvent =
+                captured.ClassListContains("button-mapmenu")
+                    ? mapButtonHoverEvent
+                    : hoverEvent;
+
+            if (!selectedHoverEvent.IsNull)
             {
-                EventCallback<PointerEnterEvent> onHover = _ => OnButtonHovered(captured);
+                EventCallback<PointerEnterEvent> onHover =
+                    evt => Play(selectedHoverEvent, captured);
+
                 captured.RegisterCallback(onHover);
                 hoverHandlers[captured] = onHover;
             }
-
-            added++;
         }
 
-        if (!loggedBind && clickHandlers.Count > 0)
-        {
-            loggedBind = true;
-            Debug.Log($"[UIT_ButtonSounds] '{name}': sonido en {clickHandlers.Count} botones " +
-                      $"(por defecto: {(clickEvent.IsNull ? "NINGUNO" : clickEvent.ToString())}).", this);
-        }
+        Debug.Log($"[UIT_ButtonSounds] Botones registrados: {clickHandlers.Count}", this);
     }
 
     private void UnhookAll()
@@ -158,6 +162,7 @@ public class UIT_ButtonSounds : MonoBehaviour
         {
             if (entry.mute)
                 return;
+
             if (!entry.clickEvent.IsNull)
                 sound = entry.clickEvent;
         }

@@ -8121,6 +8121,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ButlerNPC
       objectReference: {fileID: 0}
+    - target: {fileID: 2386132423488746071, guid: 91d7f6049b767ac449f95de88e606c70, type: 3}
+      propertyPath: audioEmitter
+      value: 
+      objectReference: {fileID: 1642755977}
     - target: {fileID: 2456334407320603034, guid: 91d7f6049b767ac449f95de88e606c70, type: 3}
       propertyPath: m_Controller
       value: 
@@ -8142,6 +8146,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91d7f6049b767ac449f95de88e606c70, type: 3}
+--- !u!114 &1642755977 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1520429949953685024, guid: 91d7f6049b767ac449f95de88e606c70, type: 3}
+  m_PrefabInstance: {fileID: 1642755976}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1770646597
 GameObject:
   m_ObjectHideFlags: 0

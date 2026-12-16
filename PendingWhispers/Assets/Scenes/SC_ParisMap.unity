@@ -2161,15 +2161,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3353434903730006818, guid: 0e521717551cc2546a3fe7f0af399284, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.98197246
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3353434903730006818, guid: 0e521717551cc2546a3fe7f0af399284, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.098270364
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3353434903730006818, guid: 0e521717551cc2546a3fe7f0af399284, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.07250755
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3353434903730006818, guid: 0e521717551cc2546a3fe7f0af399284, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2683,8 +2683,8 @@ GameObject:
   m_Component:
   - component: {fileID: 701209501}
   - component: {fileID: 701209500}
-  - component: {fileID: 701209499}
   - component: {fileID: 701209502}
+  - component: {fileID: 701209503}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2692,14 +2692,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &701209499
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 701209498}
-  m_Enabled: 1
 --- !u!20 &701209500
 Camera:
   m_ObjectHideFlags: 0
@@ -2810,6 +2802,20 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!114 &701209503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 701209498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 588788864081376481}
 --- !u!1001 &740062630
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4233,8 +4239,22 @@ MonoBehaviour:
       Data3: 939585438
       Data4: 1807465104
     Path: event:/OpenMap
+  mapButtonHoverEvent:
+    Guid:
+      Data1: 143249075
+      Data2: 1281150225
+      Data3: 1531029413
+      Data4: 1653313218
+    Path: event:/HoverItem
   overrides: []
   logPlays: 0
+  mapButtonClickEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!114 &1505251693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4665,13 +4685,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 322881521266877946, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: EventStopTrigger
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 666615692592113530, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_TagString
+      value: MapButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 1375820668437695897, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1375820668437695897, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_TagString
+      value: MapButton
+      objectReference: {fileID: 0}
     - target: {fileID: 2031014867752415470, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2031014867752415470, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_TagString
+      value: MapButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 2349235751682836674, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: EventStopTrigger
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2982280871228542850, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_TagString
+      value: MapButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 4417715663874366336, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: EventStopTrigger
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6002290214517804566, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: EventPlayTrigger
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 6002290214517804566, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: EventStopTrigger
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6264245176900380501, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: EventStopTrigger
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 6389989939793164160, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6389989939793164160, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+      propertyPath: m_TagString
+      value: MapButton
       objectReference: {fileID: 0}
     - target: {fileID: 6497148607318854904, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
       propertyPath: speed
@@ -4781,6 +4849,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65273087566986a499de64fdb66e3235, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &588788864081376481 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8516732704290714796, guid: 6ab3497c77eb20441bc32400f10316b0, type: 3}
+  m_PrefabInstance: {fileID: 588788864081376479}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3501974030757470911
 PrefabInstance:
   m_ObjectHideFlags: 0
