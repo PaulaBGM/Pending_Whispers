@@ -175,6 +175,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   npcId: 
+  displayName: 
+  playerCharacterId: lyra
   dialogues:
   - dialogue: {fileID: 11400000, guid: 16c01d27caee0a240a7b846bed5d723f, type: 2}
     topicTitle: The case is closed
@@ -195,6 +197,7 @@ MonoBehaviour:
     topicId: 
     hideSeenCheckmark: 0
     requiredFlags: []
+  appearFlag: {fileID: 0}
 --- !u!70 &176805181648224533
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -273,7 +276,7 @@ Transform:
   m_GameObject: {fileID: 5306947319315896893}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.6, z: 0}
+  m_LocalPosition: {x: 0, y: -0.701, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

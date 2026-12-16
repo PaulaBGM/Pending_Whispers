@@ -1829,8 +1829,55 @@ MonoBehaviour:
       Data3: 1670356873
       Data4: 2123521980
     Path: event:/ButtonMainMenu
-  overrides: []
+  mapButtonHoverEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  overrides:
+  - buttonName: BT_Start
+    clickEvent:
+      Guid:
+        Data1: 536392396
+        Data2: 1092836268
+        Data3: 1670356873
+        Data4: 2123521980
+      Path: event:/ButtonMainMenu
+    clickParameterName: MenuButtons
+    clickLabel: StartGame
+    mute: 0
+  - buttonName: BT_Load
+    clickEvent:
+      Guid:
+        Data1: 536392396
+        Data2: 1092836268
+        Data3: 1670356873
+        Data4: 2123521980
+      Path: event:/ButtonMainMenu
+    clickParameterName: MenuButtons
+    clickLabel: NormalButton
+    mute: 0
+  - buttonName: BT_Exit
+    clickEvent:
+      Guid:
+        Data1: 536392396
+        Data2: 1092836268
+        Data3: 1670356873
+        Data4: 2123521980
+      Path: event:/ButtonMainMenu
+    clickParameterName: MenuButtons
+    clickLabel: QuitMainMenu
+    mute: 0
   logPlays: 0
+  mapButtonClickEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1001 &1140459063357989112
 PrefabInstance:
   m_ObjectHideFlags: 0

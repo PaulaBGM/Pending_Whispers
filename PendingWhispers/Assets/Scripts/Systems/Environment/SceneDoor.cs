@@ -1,5 +1,6 @@
 using FMODUnity;
 using UnityEngine;
+using System.Collections;
 
 /// <summary>
 /// Puerta/escalera que lleva a otra escena sin pasar por el mapa (p. ej. casa -> sótano).
@@ -33,6 +34,11 @@ public class SceneDoor : MonoBehaviour, IInteractable, IHighlightable
     [Tooltip("Opcional. Sonido al resaltar.")]
     [SerializeField] private EventReference highlightEvent;
 
+    [Header("Transición")]
+    [Tooltip("Tiempo para que termine el sonido antes de cambiar de escena.")]
+    [SerializeField] private float sceneLoadDelay = 0.6f;
+
+    private bool isLoading;
     private Color originalColor;
     private bool isHighlighted;
 
@@ -50,6 +56,9 @@ public class SceneDoor : MonoBehaviour, IInteractable, IHighlightable
 
     public void Interact(PlayerController_Actions player)
     {
+        if (isLoading)
+            return;
+
         if (!IsUnlocked)
         {
             if (!string.IsNullOrEmpty(lockedMessage))
@@ -62,6 +71,16 @@ public class SceneDoor : MonoBehaviour, IInteractable, IHighlightable
             Debug.LogError($"[SceneDoor] '{name}' no tiene escena de destino.", this);
             return;
         }
+
+        StartCoroutine(LoadSceneAfterDelay());
+    }
+    
+    private IEnumerator LoadSceneAfterDelay()
+    {
+        isLoading = true;
+
+        // Dejamos terminar el sonido de clic.
+        yield return new WaitForSecondsRealtime(sceneLoadDelay);
 
         SpawnPoint.SetPending(targetScene, targetSpawnId);
         SceneController.Instance.LoadScene(targetScene);

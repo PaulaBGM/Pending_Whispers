@@ -1,33 +1,28 @@
+
 using System;
 using System.Collections.Generic;
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-/// <summary>
-/// Sonidos FMOD para los botones de un UIDocument (UI Toolkit).
-/// Sustituye a los StudioEventEmitter que había en los botones uGUI.
-///
-/// Se pone en el mismo GameObject que el UIDocument (o se le asigna uno).
-/// Se engancha al evento 'clicked' de cada Button del documento (el mismo que usa la lógica
-/// del juego). Revisa el árbol cada poco, así que también suenan los botones creados por
-/// código (nodos del mapa, opciones de diálogo, post-its, slots...).
-///
-/// - Click Event: sonido por defecto de cualquier botón del documento.
-/// - Overrides: sonido distinto para botones concretos (por nombre del UXML),
-///   o silenciar uno marcando Mute.
-/// - Hover Event (opcional): al pasar el ratón por encima de un botón activo.
-/// </summary>
 public class UIT_ButtonSounds : MonoBehaviour
 {
     [Serializable]
     private class ButtonSoundOverride
     {
-        [Tooltip("Nombre del botón en el UXML (p. ej. HUD_Map_Button).")]
+        [Tooltip("Nombre del botón en el UXML.")]
         public string buttonName;
+
         [Tooltip("Evento que suena al pulsarlo en lugar del de por defecto.")]
         public EventReference clickEvent;
-        [Tooltip("Marcado: este botón no suena (p. ej. porque su script ya reproduce otro sonido).")]
+
+        [Tooltip("Nombre del parámetro Label del evento FMOD.")]
+        public string clickParameterName;
+
+        [Tooltip("Label seleccionado del parámetro.")]
+        public string clickLabel;
+
+        [Tooltip("Marcado: este botón no suena.")]
         public bool mute;
     }
 
@@ -35,29 +30,32 @@ public class UIT_ButtonSounds : MonoBehaviour
 
     [Header("Por defecto")]
     [SerializeField] private EventReference clickEvent;
+
     [Tooltip("Opcional: vacío = sin sonido al pasar el ratón.")]
     [SerializeField] private EventReference hoverEvent;
+
     [SerializeField] private EventReference mapButtonHoverEvent;
 
     [Header("Botones concretos")]
     [SerializeField] private List<ButtonSoundOverride> overrides = new();
 
     [Header("Depuración")]
-    [Tooltip("Escribe en consola cada sonido que reproduce.")]
     [SerializeField] private bool logPlays = false;
 
     [SerializeField] private EventReference mapButtonClickEvent;
-    // Cada cuántos frames se buscan botones nuevos en el documento.
+
     private const int ScanInterval = 15;
 
     private VisualElement root;
+
     private readonly Dictionary<string, ButtonSoundOverride> overridesByName = new();
     private readonly Dictionary<Button, Action> clickHandlers = new();
     private readonly Dictionary<Button, EventCallback<PointerEnterEvent>> hoverHandlers = new();
     private readonly List<Button> scratch = new();
+
     private int nextScanFrame;
     private bool loggedBind;
-    
+
     private void Reset()
     {
         document = GetComponent<UIDocument>();
@@ -69,6 +67,7 @@ public class UIT_ButtonSounds : MonoBehaviour
             document = GetComponent<UIDocument>();
 
         overridesByName.Clear();
+
         foreach (var entry in overrides)
         {
             if (entry != null && !string.IsNullOrEmpty(entry.buttonName))
@@ -80,14 +79,13 @@ public class UIT_ButtonSounds : MonoBehaviour
 
     private void OnDisable() => UnhookAll();
 
-    // Se revisa en LateUpdate: el árbol del UIDocument puede no existir en OnEnable,
-    // puede reconstruirse (el diario lo hace) y los scripts crean botones por código.
     private void LateUpdate()
     {
         if (document == null)
             return;
 
         VisualElement currentRoot = document.rootVisualElement;
+
         if (currentRoot != root)
         {
             UnhookAll();
@@ -114,12 +112,10 @@ public class UIT_ButtonSounds : MonoBehaviour
 
             Button captured = button;
 
-            // CLICK: siempre se registra, independientemente de la clase.
             Action onClick = () => OnButtonClicked(captured);
             captured.clicked += onClick;
             clickHandlers[captured] = onClick;
 
-            // HOVER: sonido diferente según la clase.
             EventReference selectedHoverEvent =
                 captured.ClassListContains("button-mapmenu")
                     ? mapButtonHoverEvent
@@ -158,13 +154,21 @@ public class UIT_ButtonSounds : MonoBehaviour
     {
         EventReference sound = clickEvent;
 
-        if (!string.IsNullOrEmpty(button.name) && overridesByName.TryGetValue(button.name, out var entry))
+        if (!string.IsNullOrEmpty(button.name) &&
+            overridesByName.TryGetValue(button.name, out var entry))
         {
             if (entry.mute)
                 return;
 
             if (!entry.clickEvent.IsNull)
                 sound = entry.clickEvent;
+
+            if (!string.IsNullOrEmpty(entry.clickParameterName) &&
+                !string.IsNullOrEmpty(entry.clickLabel))
+            {
+                PlayWithLabel(sound, button, entry.clickParameterName, entry.clickLabel);
+                return;
+            }
         }
 
         Play(sound, button);
@@ -185,5 +189,42 @@ public class UIT_ButtonSounds : MonoBehaviour
             Debug.Log($"[UIT_ButtonSounds] {button.name} -> {sound}", this);
 
         RuntimeManager.PlayOneShot(sound);
+    }
+
+    private void PlayWithLabel(
+        EventReference sound,
+        Button button,
+        string parameterName,
+        string label)
+    {
+        if (sound.IsNull)
+            return;
+
+        if (logPlays)
+            Debug.Log(
+                $"[UIT_ButtonSounds] {button.name} -> {sound} -> {parameterName}: {label}",
+                this
+            );
+
+        FMOD.Studio.EventInstance instance =
+            RuntimeManager.CreateInstance(sound);
+
+        FMOD.RESULT parameterResult =
+            instance.setParameterByNameWithLabel(parameterName, label);
+
+        if (parameterResult != FMOD.RESULT.OK)
+        {
+            Debug.LogError(
+                $"[UIT_ButtonSounds] No se pudo establecer el parámetro '{parameterName}' " +
+                $"con el Label '{label}'. Error: {parameterResult}",
+                this
+            );
+
+            instance.release();
+            return;
+        }
+
+        instance.start();
+        instance.release();
     }
 }
