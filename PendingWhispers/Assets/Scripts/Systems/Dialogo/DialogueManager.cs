@@ -24,6 +24,10 @@ public class DialogueManager : BaseSingleton<DialogueManager>
     // Vista a la que estamos suscritos para OnEvidenceItemSelected (puede cambiar al cambiar de escena).
     private IDialogueView subscribedView;
 
+    // True mientras el cuadro de dialogo muestra el texto de "prueba incorrecta". Al continuar
+    // se vuelve a mostrar el nodo actual (p. ej. el 'hub' con sus opciones) en vez de avanzar.
+    private bool showingWrongEvidenceFeedback;
+
     private void OnEnable()
     {
         PlayerController_Actions.OnPlayerSpawned += SetPlayer;
@@ -105,13 +109,22 @@ public class DialogueManager : BaseSingleton<DialogueManager>
             return;
         }
 
+        if (showingWrongEvidenceFeedback)
+        {
+            showingWrongEvidenceFeedback = false;
+            ShowNode(currentNode, replay: true);
+            return;
+        }
+
         if (!string.IsNullOrEmpty(currentNode.nextNodeID))
             GoToNode(currentNode.nextNodeID);
         else
             EndDialogue();
     }
 
-    private void ShowNode(DialogueNode node)
+    /// <param name="replay">True al volver a mostrar el mismo nodo (tras el texto de prueba incorrecta):
+    /// no se repiten sus efectos (flags, eventos, entregar objetos ni registrar testimonios).</param>
+    private void ShowNode(DialogueNode node, bool replay = false)
     {
         if (node == null)
         {
@@ -126,8 +139,10 @@ public class DialogueManager : BaseSingleton<DialogueManager>
         // que no es una opcion (p. ej. presentar una prueba), se quedaban en pantalla las del nodo
         // anterior y bloqueaban el avance (la UI no deja avanzar mientras haya opciones visibles).
         dialogueUI.ClearChoices();
+        showingWrongEvidenceFeedback = false;
 
-        ApplyNodeEffects(node);
+        if (!replay)
+            ApplyNodeEffects(node);
        
         // speakerID vacio = narracion (p. ej. "X added to the journal."): sin nombre ni retrato.
         bool hasSpeaker = !string.IsNullOrEmpty(node.speakerID);
@@ -141,7 +156,7 @@ public class DialogueManager : BaseSingleton<DialogueManager>
 
         dialogueUI.ShowLine(charData, speakerName, text, expressionSprite);
 
-        if (node.giveItem != null)
+        if (node.giveItem != null && !replay)
         {
             GiveItem(node.giveItem);
             dialogueUI.ShowReceivedItem(node.giveItem);
@@ -151,7 +166,7 @@ public class DialogueManager : BaseSingleton<DialogueManager>
             dialogueUI.HideReceivedItem();
         }
 
-        if (ShouldRegisterImportantLine(node, charData))
+        if (!replay && ShouldRegisterImportantLine(node, charData))
         {
             onTestimonyRegistered?.Raise(new TestimonyEntry(charData.displayName, GetTestimonyPortrait(charData, expressionSprite), node.text, node.testimony));
         }
@@ -258,6 +273,7 @@ public class DialogueManager : BaseSingleton<DialogueManager>
         // Solo se transforma si el dialogo que acaba es uno de transformacion del NPC (p. ej. Revelation).
         currentNPC?.TryTransform(currentDialogue);
 
+        showingWrongEvidenceFeedback = false;
         runner = null;
         currentNode = null;
         currentDialogue = null;
@@ -498,13 +514,34 @@ public class DialogueManager : BaseSingleton<DialogueManager>
             return;
         }
 
-        UIFeedbackManager.Instance?.ShowMessage(currentNode.wrongEvidenceFeedback);
-
+        // Con nodo de respuesta propio, la reaccion la da ese nodo.
         if (!string.IsNullOrEmpty(currentNode.wrongEvidenceNodeID))
         {
             CurrentView?.SetEvidenceButtonVisible(false);
             GoToNode(currentNode.wrongEvidenceNodeID);
+            return;
         }
+
+        ShowWrongEvidenceFeedback();
+    }
+
+    /// <summary>
+    /// Muestra wrongEvidenceFeedback como narracion en el cuadro de dialogo (sin nombre ni retrato).
+    /// Al continuar, Next() vuelve a mostrar el nodo actual.
+    /// </summary>
+    private void ShowWrongEvidenceFeedback()
+    {
+        if (string.IsNullOrWhiteSpace(currentNode.wrongEvidenceFeedback))
+            return;
+
+        if (!TryGetDialogueUI(out IDialogueView dialogueUI))
+            return;
+
+        dialogueUI.ClearChoices();
+        dialogueUI.HideReceivedItem();
+        dialogueUI.SetEvidenceButtonVisible(false);
+        dialogueUI.ShowLine(null, string.Empty, currentNode.wrongEvidenceFeedback, null);
+        showingWrongEvidenceFeedback = true;
     }
 
     protected override void OnDestroy()
