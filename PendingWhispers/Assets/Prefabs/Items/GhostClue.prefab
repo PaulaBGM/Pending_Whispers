@@ -84,7 +84,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1743288295344349784
@@ -187,13 +187,15 @@ MonoBehaviour:
   spriteRenderer: {fileID: 692194896236172794}
   highlightColor: {r: 0.6968409, g: 0.4198113, b: 1, a: 1}
   persistenceFlag: {fileID: 11400000, guid: 538da547a0d6177408bea1982f7e6116, type: 2}
+  hideOnPickup: 1
+  requiredTrace: {fileID: 0}
   highlightEvent:
     Guid:
-      Data1: -244600590
-      Data2: 1201229841
-      Data3: 1638770306
-      Data4: -973720375
-    Path: event:/SpectralWave
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!114 &-3889464237674218480
 MonoBehaviour:
   m_ObjectHideFlags: 0
