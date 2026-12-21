@@ -105,6 +105,7 @@ public class Item : MonoBehaviour, IInteractable, IHighlightable
         }
 
         alreadyRegistered = true;
+        SetHighlight(false); // se quita el resaltado en cuanto se recoge, sin esperar a mover el raton
         string textToShow = string.IsNullOrEmpty(discoveryText) ? InventoryItem.Name : discoveryText;
         UIGameEvents.OnDialogue?.Invoke(textToShow);
 
@@ -143,6 +144,10 @@ public class Item : MonoBehaviour, IInteractable, IHighlightable
 
         // El hover no debe delatar una pista oculta que aún no se ha revelado.
         if (value && !CanInteract)
+            value = false;
+
+        // Una pista u objeto ya recogido tampoco se resalta ni suena al pasar el raton.
+        if (value && IsAlreadyRegistered)
             value = false;
 
         if (value == isHighlighted)
