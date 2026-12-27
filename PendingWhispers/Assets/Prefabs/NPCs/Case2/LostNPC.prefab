@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3374652080431060614
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8156299959128484712}
-  m_Layer: 6
-  m_Name: Light
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8156299959128484712
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3374652080431060614}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 9215679674466453950}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3630625425462523372
 GameObject:
   m_ObjectHideFlags: 0
@@ -42,7 +11,8 @@ GameObject:
   - component: {fileID: 9215679674466453950}
   - component: {fileID: 8542368625178219177}
   - component: {fileID: 1031387958515826735}
-  m_Layer: 0
+  - component: {fileID: 1372415630369891028}
+  m_Layer: 6
   m_Name: LostNPC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57,12 +27,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3630625425462523372}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8156299959128484712}
   - {fileID: 6630310116731915951}
   - {fileID: 3776405644347062416}
   - {fileID: 8422681418449960283}
@@ -155,8 +124,35 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.5, y: 1}
+  m_Size: {x: 1, y: 2}
   m_Direction: 0
+--- !u!114 &1372415630369891028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3630625425462523372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f839b2a196dda499b0ddcee75b1acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  correctHypothesisFlag: {fileID: 0}
+  transformedFlag: {fileID: 0}
+  animator: {fileID: 0}
+  transformationEvent:
+    Guid:
+      Data1: 1843920859
+      Data2: 1234034050
+      Data3: 2044414596
+      Data4: 1913410615
+    Path: event:/GhostTransformation
+  transformationDialogues: []
+  transformedStateName: 
+  intermediateFlag: {fileID: 0}
+  intermediateTrigger: HasFace
+  intermediateStateName: 
 --- !u!1 &6219753931186727189
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,7 +255,7 @@ Animator:
   m_GameObject: {fileID: 6219753931186727189}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 545c733df71b9814bbb7efe21e6343a8, type: 2}
+  m_Controller: {fileID: 9100000, guid: 3fdaff1b643d16042a702d5d3ca28494, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -300,8 +296,8 @@ MonoBehaviour:
   m_LightType: 3
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.431
-  m_Color: {r: 0.49519405, g: 0.89938504, b: 0.9811321, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 0.09545213, g: 0.5255231, b: 0.6132076, a: 1}
+  m_Intensity: 0.8
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -391,7 +387,7 @@ Transform:
   m_GameObject: {fileID: 8024257978138809197}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.83, z: 0}
+  m_LocalPosition: {x: -0.205, y: -0.772, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

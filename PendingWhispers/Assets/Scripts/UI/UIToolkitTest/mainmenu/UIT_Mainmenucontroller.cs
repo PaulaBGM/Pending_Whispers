@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
 
 /// <summary>
@@ -48,6 +50,14 @@ public class UIT_MainMenuController : MonoBehaviour
     [Tooltip("Índice de la lista de abajo (0 = el primero).")]
     [SerializeField] private int chapterIndex;
     [SerializeField] private List<ChapterStart> chapterStarts = new();
+
+    [Tooltip("Atajo para playtesting (también en builds): en el menú principal, mantener Shift y pulsar " +
+             "1-9 empieza directamente en el capítulo de ese número de la lista (1 = el primero). " +
+             "DESACTIVAR antes de publicar.")]
+    [SerializeField] private bool chapterShortcuts = true;
+
+    // Capítulo elegido con el atajo; -1 = ninguno (se usa useChapterStart/chapterIndex).
+    private int shortcutChapter = -1;
 
     private UIDocument document;
     private Button startButton;
@@ -109,6 +119,41 @@ public class UIT_MainMenuController : MonoBehaviour
             exitButton.clicked -= ExitGame;
     }
 
+    // ---------------- PRUEBAS: ATAJO SHIFT + NÚMERO ----------------
+
+    private void Update()
+    {
+        if (!chapterShortcuts || isLoading)
+            return;
+
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.shiftKey.isPressed)
+            return;
+
+        KeyControl[] digits =
+        {
+            keyboard.digit1Key, keyboard.digit2Key, keyboard.digit3Key,
+            keyboard.digit4Key, keyboard.digit5Key, keyboard.digit6Key,
+            keyboard.digit7Key, keyboard.digit8Key, keyboard.digit9Key
+        };
+        KeyControl[] numpad =
+        {
+            keyboard.numpad1Key, keyboard.numpad2Key, keyboard.numpad3Key,
+            keyboard.numpad4Key, keyboard.numpad5Key, keyboard.numpad6Key,
+            keyboard.numpad7Key, keyboard.numpad8Key, keyboard.numpad9Key
+        };
+
+        for (int i = 0; i < digits.Length && i < chapterStarts.Count; i++)
+        {
+            if (digits[i].wasPressedThisFrame || numpad[i].wasPressedThisFrame)
+            {
+                shortcutChapter = i;
+                StartGame();
+                return;
+            }
+        }
+    }
+
     // ---------------- NEW GAME ----------------
 
     public void StartGame()
@@ -160,6 +205,9 @@ public class UIT_MainMenuController : MonoBehaviour
 
     private ChapterStart GetChapterStart()
     {
+        if (shortcutChapter >= 0 && shortcutChapter < chapterStarts.Count)
+            return chapterStarts[shortcutChapter];
+
         if (!useChapterStart || chapterIndex < 0 || chapterIndex >= chapterStarts.Count)
             return null;
 
