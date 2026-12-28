@@ -19,6 +19,9 @@ public class PersonJournalEntry : IJournalEntry
 
     public List<TestimonyItemSO> testimonies;
 
+    // Texto de perfil (opcional). Lo pone PeopleJournalSystem cuando el personaje se desbloquea por flag.
+    public string profileText;
+
     public Sprite Icon => portrait;
 
     public string Title => personName;

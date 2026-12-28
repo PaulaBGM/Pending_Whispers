@@ -8,6 +8,26 @@ public class PeopleJournalSystem : BaseSingleton<PeopleJournalSystem>
 
     [SerializeField] private TestimonyEventChannelSO onTestimonyRegistered;
 
+    // ---------------- PERFILES POR FLAG ----------------
+    // Un personaje aparece en el diario en cuanto se consigue su flag (p. ej. el onEnterFlags
+    // del nodo donde se le menciona), aunque todavía no haya dado ningún testimonio.
+    [System.Serializable]
+    public class PersonProfile
+    {
+        [Tooltip("Exactamente el Display Name del personaje en sus DialogueData, " +
+                 "para que sus testimonios se sumen a esta misma ficha.")]
+        public string personName;
+        public Sprite portrait;
+        [TextArea(2, 5)] public string profileText;
+        [Tooltip("Flag que añade el personaje al diario.")]
+        public FlagSO unlockFlag;
+    }
+
+    [Header("Perfiles que aparecen al conseguir su flag")]
+    [SerializeField] private List<PersonProfile> profiles = new();
+
+    private bool listeningForProfiles;
+
     private readonly List<PersonJournalEntry> entries = new();
     private readonly Dictionary<string, PersonJournalEntry> entriesByName = new();
     private readonly HashSet<TestimonyItemSO> seenLines = new();
@@ -33,6 +53,82 @@ public class PeopleJournalSystem : BaseSingleton<PeopleJournalSystem>
         {
             onTestimonyRegistered.OnRaised -= AddEntry;
         }
+    }
+
+    private void Start()
+    {
+        if (Instance != this)
+            return;
+
+        if (GameProgress.Instance != null)
+        {
+            GameProgress.Instance.OnFlagAdded += HandleFlagAdded;
+            listeningForProfiles = true;
+        }
+
+        SyncProfiles();
+    }
+
+    protected override void OnDestroy()
+    {
+        if (listeningForProfiles && GameProgress.Instance != null)
+            GameProgress.Instance.OnFlagAdded -= HandleFlagAdded;
+
+        base.OnDestroy();
+    }
+
+    private void HandleFlagAdded(FlagSO flag)
+    {
+        if (flag == null)
+            return;
+
+        foreach (PersonProfile profile in profiles)
+            if (profile != null && profile.unlockFlag == flag)
+                AddProfile(profile);
+    }
+
+    /// <summary>
+    /// Añade los perfiles cuyo flag ya se tiene. Hace falta al cargar partida: RestoreFlags
+    /// no lanza OnFlagAdded, así que se comprueba también cada vez que se piden las entradas.
+    /// </summary>
+    private void SyncProfiles()
+    {
+        if (GameProgress.Instance == null)
+            return;
+
+        foreach (PersonProfile profile in profiles)
+            if (profile != null && GameProgress.Instance.HasFlag(profile.unlockFlag))
+                AddProfile(profile);
+    }
+
+    private void AddProfile(PersonProfile profile)
+    {
+        if (string.IsNullOrEmpty(profile.personName))
+            return;
+
+        if (entriesByName.TryGetValue(profile.personName, out PersonJournalEntry existing))
+        {
+            if (string.IsNullOrEmpty(existing.profileText))
+                existing.profileText = profile.profileText;
+            if (existing.portrait == null)
+                existing.portrait = profile.portrait;
+            return;
+        }
+
+        PersonJournalEntry entry = new PersonJournalEntry
+        {
+            id = profile.personName,
+            personName = profile.personName,
+            portrait = profile.portrait,
+            profileText = profile.profileText,
+            shortDialogue = "",
+            fullDialogue = "",
+            dialogues = new List<string>(),
+            testimonies = new List<TestimonyItemSO>()
+        };
+
+        entries.Add(entry);
+        entriesByName[profile.personName] = entry;
     }
     public void AddEntry(string name, Sprite portrait, string dialogue, TestimonyItemSO testimonyItem)
     {
@@ -113,6 +209,7 @@ public class PeopleJournalSystem : BaseSingleton<PeopleJournalSystem>
 
     public List<PersonJournalEntry> GetEntries()
     {
+        SyncProfiles();
         return entries;
     }
 }

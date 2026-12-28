@@ -39,6 +39,7 @@ public class UIT_PeoplePageView : UIT_JournalPageView
 
     private Button presentButton;
     private readonly List<Label> lines = new();
+    private Label profileLabel;
     private PersonJournalEntry shownEntry;
     private int selectedLine = -1;
 
@@ -277,6 +278,19 @@ public class UIT_PeoplePageView : UIT_JournalPageView
         if (dialogueLabel != null)
             dialogueLabel.style.display = DisplayStyle.None;
 
+        // Perfil del personaje (si tiene): primero, en cursiva y sin poder seleccionarse.
+        if (profileLabel == null)
+        {
+            profileLabel = CreateLine(-1);
+            profileLabel.style.unityFontStyleAndWeight = FontStyle.Italic;
+            profileLabel.pickingMode = PickingMode.Ignore;
+            dialogueScroll.Remove(profileLabel);
+            dialogueScroll.Insert(0, profileLabel);
+        }
+        bool hasProfile = !string.IsNullOrEmpty(entry?.profileText);
+        profileLabel.style.display = hasProfile ? DisplayStyle.Flex : DisplayStyle.None;
+        profileLabel.text = hasProfile ? entry.profileText : "";
+
         int count = entry?.dialogues?.Count ?? 0;
 
         while (lines.Count < count)
@@ -398,9 +412,11 @@ public class UIT_PeoplePageView : UIT_JournalPageView
         if (entry == null)
             return "";
 
-        if (entry.dialogues == null || entry.dialogues.Count == 0)
-            return entry.fullDialogue ?? "";
+        string profile = string.IsNullOrEmpty(entry.profileText) ? "" : entry.profileText + "\n\n";
 
-        return "• " + string.Join("\n\n• ", entry.dialogues);
+        if (entry.dialogues == null || entry.dialogues.Count == 0)
+            return profile + (entry.fullDialogue ?? "");
+
+        return profile + "• " + string.Join("\n\n• ", entry.dialogues);
     }
 }
