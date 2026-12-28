@@ -138,9 +138,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8f839b2a196dda499b0ddcee75b1acb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  correctHypothesisFlag: {fileID: 0}
-  transformedFlag: {fileID: 0}
-  animator: {fileID: 0}
+  correctHypothesisFlag: {fileID: 11400000, guid: 6ec69a5482676ab41947d8fa418403b8, type: 2}
+  transformedFlag: {fileID: 11400000, guid: caf4d03733248314783501ef0845c49c, type: 2}
+  animator: {fileID: 7320262317602875552}
   transformationEvent:
     Guid:
       Data1: 1843920859
@@ -148,11 +148,12 @@ MonoBehaviour:
       Data3: 2044414596
       Data4: 1913410615
     Path: event:/GhostTransformation
-  transformationDialogues: []
-  transformedStateName: 
-  intermediateFlag: {fileID: 0}
+  transformationDialogues:
+  - {fileID: 11400000, guid: a1cba826770936b4d8cf891d3bda6d13, type: 2}
+  transformedStateName: C2_Pardu_TIdle_Anim
+  intermediateFlag: {fileID: 11400000, guid: 0d41bf84e093f564188be5d9a0822ac5, type: 2}
   intermediateTrigger: HasFace
-  intermediateStateName: 
+  intermediateStateName: C2_Pardu_WithFace_Anim
 --- !u!1 &6219753931186727189
 GameObject:
   m_ObjectHideFlags: 0
