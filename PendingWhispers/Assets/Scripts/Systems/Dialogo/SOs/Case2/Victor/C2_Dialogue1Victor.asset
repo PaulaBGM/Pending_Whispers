@@ -402,7 +402,8 @@ MonoBehaviour:
     nextNodeID: key9
     choices: []
     requiredFlags: []
-    onEnterFlags: []
+    onEnterFlags:
+    - {fileID: 11400000, guid: b382fd178b79c6d4f9450fa645ec5f6d, type: 2}
     onEnterEvents: []
     allowsEvidencePresentation: 0
     evidenceOptions: []

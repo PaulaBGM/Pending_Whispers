@@ -365,10 +365,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c721087fc5669f43bef8292d3f2ea34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  connections:
-  - {fileID: 6802192852769232187}
-  - {fileID: 2892781347484703357}
-  - {fileID: 2208698976047186723}
+  connections: []
 --- !u!1 &1375820668437695897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1023,7 +1020,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   connections:
   - {fileID: 6802192852769232187}
+  - {fileID: 6900852967019252210}
   - {fileID: 2892781347484703357}
+  - {fileID: 819503760344286061}
 --- !u!1 &2631062393728366907
 GameObject:
   m_ObjectHideFlags: 0
@@ -1210,11 +1209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   connections:
-  - {fileID: 2035405377102623178}
-  - {fileID: 2208698976047186723}
-  - {fileID: 6802192852769232187}
   - {fileID: 147975160134003494}
-  - {fileID: 3352713011979009268}
 --- !u!1 &2767593382189876080
 GameObject:
   m_ObjectHideFlags: 0
@@ -2070,6 +2065,7 @@ MonoBehaviour:
   connections:
   - {fileID: 2208698976047186723}
   - {fileID: 147975160134003494}
+  - {fileID: 3646888013631635490}
 --- !u!1 &5798201207381895535
 GameObject:
   m_ObjectHideFlags: 0
@@ -2120,8 +2116,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   connections:
   - {fileID: 8855606403223923771}
-  - {fileID: 819503760344286061}
-  - {fileID: 3646888013631635490}
   - {fileID: 2208698976047186723}
 --- !u!1 &6010365074019078779
 GameObject:
@@ -2309,11 +2303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   connections:
-  - {fileID: 2035405377102623178}
-  - {fileID: 2208698976047186723}
   - {fileID: 6802192852769232187}
-  - {fileID: 147975160134003494}
-  - {fileID: 3352713011979009268}
 --- !u!1 &6382409215658183389
 GameObject:
   m_ObjectHideFlags: 0
@@ -3467,6 +3457,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   connections:
-  - {fileID: 147975160134003494}
   - {fileID: 147975160134003494}
   - {fileID: 6900852967019252210}
